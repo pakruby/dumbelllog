@@ -47,7 +47,15 @@
       --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
 
     html, body {
       margin: 0;
@@ -58,12 +66,22 @@
       min-height: 100dvh;
       overflow-x: hidden;
       line-height: 1.45;
+      touch-action: manipulation;
+      cursor: default;
     }
 
     button, input, select, textarea {
       font-family: inherit;
       font-size: 16px;
       color: inherit;
+    }
+
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
     }
 
     .app-shell {
@@ -404,7 +422,7 @@
       place-items: center;
     }
 
-    .ex-thumb svg { width: 100%; height: 100%; display: block; }
+    .ex-thumb svg { width: 100%; height: 100%; display: block; pointer-events: none; }
 
     .ex-info { flex: 1; min-width: 0; }
 
@@ -604,6 +622,7 @@
       height: auto;
       display: block;
       margin: 0 auto;
+      pointer-events: none;
     }
 
     .legend-row {
@@ -777,6 +796,33 @@
     (function () {
       'use strict';
 
+      // ==========================================================
+      // BLOKIR SELEKSI TEKS & MENU KONTEKS / GOOGLE TOUCH TO SEARCH
+      // ==========================================================
+      function isEditableTarget(el) {
+        if (!el || !el.tagName) return false;
+        var tag = el.tagName.toUpperCase();
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+      }
+
+      document.addEventListener('selectstart', function (e) {
+        if (!isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('contextmenu', function (e) {
+        if (!isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('dragstart', function (e) {
+        if (!isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+
       var STORAGE_KEY = 'dumbbelllog_state_v3';
       var memoryFallback = null;
 
@@ -807,53 +853,53 @@
       };
 
       // ==========================================================
-      // 15 GERAKAN DUMBBELL ESENSIAL + KONFIGURASI POSE ANATOMIS
+      // 15 GERAKAN DUMBBELL 100% TANPA BANGKU (BERDIRI & LANTAI/MATRAS)
       // ==========================================================
       var DEFAULT_EXERCISES = [
         {
           id: 'ex-bench',
-          name: 'Dumbbell Bench Press',
+          name: 'Dumbbell Floor Press',
           muscle: 'Dada',
           secondary: 'Bahu Depan, Trisep',
-          pose: 'bench_flat',
+          pose: 'floor_press',
           primaryZone: 'chest',
           secondaryZone: 'triceps',
           steps: [
-            'Berbaring di bangku datar sambil memegang sepasang dumbbell sejajar dada, siku membentuk sudut sekitar 45 derajat.',
-            'Dorong dumbbell ke atas secara terkendali hingga lengan hampir lurus di atas dada.',
-            'Turunkan perlahan 2-3 detik hingga siku sejajar atau sedikit di bawah bangku.'
+            'Berbaring telentang di lantai atau matras dengan lutut ditekuk dan telapak kaki menapak stabil, pegang dumbbell sejajar dada.',
+            'Dorong kedua dumbbell lurus ke atas secara terkendali hingga lengan hampir lurus di atas dada.',
+            'Turunkan perlahan 2-3 detik hingga bagian belakang lengan atas menyentuh lantai dengan lembut, lalu dorong kembali.'
           ],
-          tips: 'Tarik tulang belikat ke belakang dan jaga kaki menapak stabil di lantai.'
+          tips: 'Jaga sudut siku sekitar 45 derajat dari tubuh dan hindari memantulkan siku di lantai.'
         },
         {
           id: 'ex-incline',
-          name: 'Incline Dumbbell Press',
+          name: 'Dumbbell Floor Fly',
           muscle: 'Dada',
-          secondary: 'Bahu Depan, Trisep',
-          pose: 'bench_incline',
+          secondary: 'Bahu Depan',
+          pose: 'floor_fly',
           primaryZone: 'chest',
           secondaryZone: 'shoulders',
           steps: [
-            'Atur sandaran bangku pada kemiringan 30-45 derajat, pegang dumbbell di samping dada atas.',
-            'Dorong lurus ke atas hingga kedua dumbbell hampir bertemu tanpa saling membentur.',
-            'Turunkan perlahan dengan kontrol penuh menuju garis dada atas.'
+            'Berbaring di matras dengan lutut ditekuk, angkat kedua dumbbell lurus di atas dada dengan telapak tangan saling berhadapan.',
+            'Dengan siku sedikit menekuk, buka kedua lengan perlahan ke samping hingga lengan atas menyentuh lantai dengan lembut.',
+            'Kencangkan otot dada dan rapatkan kembali kedua dumbbell ke atas dada membentuk gerakan memeluk.'
           ],
-          tips: 'Hindari kemiringan terlalu tegak agar beban tetap dominan pada dada atas.'
+          tips: 'Lantai menjaga bahu dari peregangan berlebih; fokuskan kontraksi kuat pada otot dada saat lengan naik.'
         },
         {
           id: 'ex-row-one',
-          name: 'One-Arm Dumbbell Row',
+          name: 'Tripod Dumbbell Row',
           muscle: 'Punggung',
           secondary: 'Bisep, Bahu Belakang',
-          pose: 'row_bench',
+          pose: 'row_tripod',
           primaryZone: 'back',
           secondaryZone: 'biceps',
           steps: [
-            'Topang satu lutut dan satu tangan di bangku datar, punggung lurus sejajar lantai.',
-            'Tarik dumbbell ke arah pinggul (bukan ke dada) dengan menggerakkan siku ke belakang.',
-            'Tahan 1 detik di puncak kontraksi punggung, lalu turunkan perlahan hingga lengan lurus.'
+            'Ambil posisi kuda-kuda (satu kaki depan, satu belakang), condongkan badan ke depan dan topang tangan bebas kuat-kuat di atas paha depan.',
+            'Biarkan tangan yang memegang dumbbell menggantung lurus ke bawah dengan punggung tetap rata dan netral.',
+            'Tarik dumbbell ke arah pinggul sambil mengarahkan siku ke belakang, tahan 1 detik, lalu turunkan perlahan.'
           ],
-          tips: 'Fokus menarik menggunakan otot punggung (lats), bukan mengayunkan bahu.'
+          tips: 'Tangan penopang di paha menggantikan fungsi bangku—kencangkan perut agar punggung bawah tetap stabil.'
         },
         {
           id: 'ex-row-bent',
@@ -879,11 +925,11 @@
           primaryZone: 'shoulders',
           secondaryZone: 'triceps',
           steps: [
-            'Berdiri atau duduk tegak, posisikan dumbbell sejajar telinga dengan telapak tangan menghadap depan.',
+            'Berdiri tegak selebar bahu, posisikan dumbbell sejajar telinga dengan telapak tangan menghadap depan.',
             'Dorong lurus ke atas hingga lengan ekstensi penuh di atas kepala.',
             'Turunkan perlahan kembali ke posisi sejajar bahu/telinga.'
           ],
-          tips: 'Jangan melengkungkan punggung bawah secara berlebihan saat mendorong ke atas.'
+          tips: 'Kencangkan otot perut dan glutes agar punggung bawah tidak melengkung berlebihan saat mendorong.'
         },
         {
           id: 'ex-lat-raise',
@@ -954,7 +1000,7 @@
           primaryZone: 'triceps',
           secondaryZone: 'shoulders',
           steps: [
-            'Pegang satu dumbbell dengan kedua tangan di atas kepala, siku menghadap ke depan.',
+            'Berdiri tegak, pegang satu dumbbell dengan kedua tangan di atas kepala, siku menghadap ke depan.',
             'Tekuk siku untuk menurunkan dumbbell perlahan ke belakang kepala.',
             'Dorong kembali ke atas hingga lengan lurus penuh sambil mengencangkan otot trisep.'
           ],
@@ -1007,18 +1053,18 @@
         },
         {
           id: 'ex-bulgarian',
-          name: 'Bulgarian Split Squat',
+          name: 'Dumbbell Split Squat',
           muscle: 'Kaki',
           secondary: 'Glutes, Core',
-          pose: 'bulgarian',
+          pose: 'split_squat',
           primaryZone: 'legs',
           secondaryZone: 'core',
           steps: [
-            'Letakkan punggung kaki belakang di atas bangku, kaki depan melangkah cukup jauh ke depan.',
-            'Turunkan pinggul lurus ke bawah sambil memegang dumbbell di samping tubuh.',
-            'Dorong kuat lewat kaki depan untuk kembali ke posisi berdiri.'
+            'Ambil posisi melangkah statis di lantai dengan kaki belakang berjinjit dan pegang dumbbell di samping tubuh.',
+            'Turunkan pinggul lurus ke bawah hingga kedua lutut membentuk sudut ~90 derajat dan lutut belakang hampir menyentuh lantai.',
+            'Dorong kuat lewat kaki depan untuk kembali berdiri tanpa menggeser telapak kaki; selesaikan repetisi lalu ganti sisi.'
           ],
-          tips: 'Condongkan badan sedikit ke depan untuk menargetkan otot glutes lebih optimal.'
+          tips: 'Condongkan badan sedikit ke depan untuk aktivasi glutes lebih tinggi dan jaga keseimbangan dengan menatap satu titik.'
         },
         {
           id: 'ex-russian',
@@ -1040,8 +1086,8 @@
       var DEFAULT_PROGRAMS = [
         {
           id: 'prog-full',
-          name: 'Full Body Foundation',
-          desc: 'Latihan seluruh tubuh 3x seminggu — efisien dan seimbang.',
+          name: 'Full Body (Tanpa Bangku)',
+          desc: 'Latihan seluruh tubuh 3x seminggu — cukup dumbbell & matras.',
           exercises: [
             { exerciseId: 'ex-goblet', sets: 3, reps: '10-12' },
             { exerciseId: 'ex-bench', sets: 3, reps: '8-12' },
@@ -1054,9 +1100,10 @@
         {
           id: 'prog-upper',
           name: 'Upper Body Push & Pull',
-          desc: 'Fokus dada, punggung, bahu, bisep, dan trisep.',
+          desc: 'Fokus dada, punggung, bahu, bisep, dan trisep di rumah.',
           exercises: [
-            { exerciseId: 'ex-incline', sets: 3, reps: '8-12' },
+            { exerciseId: 'ex-bench', sets: 3, reps: '8-12' },
+            { exerciseId: 'ex-incline', sets: 3, reps: '10-12' },
             { exerciseId: 'ex-row-bent', sets: 3, reps: '10-12' },
             { exerciseId: 'ex-lat-raise', sets: 3, reps: '12-15' },
             { exerciseId: 'ex-rear-delt', sets: 3, reps: '12-15' },
@@ -1067,11 +1114,11 @@
         {
           id: 'prog-lower',
           name: 'Lower Body & Core',
-          desc: 'Penguatan paha, hamstring, glutes, dan stabilitas inti.',
+          desc: 'Penguatan paha, hamstring, glutes, dan stabilitas inti tanpa alat tambahan.',
           exercises: [
             { exerciseId: 'ex-goblet', sets: 4, reps: '10-12' },
             { exerciseId: 'ex-rdl', sets: 4, reps: '10-12' },
-            { exerciseId: 'ex-bulgarian', sets: 3, reps: '8-10/sisi' },
+            { exerciseId: 'ex-bulgarian', sets: 3, reps: '10/sisi' },
             { exerciseId: 'ex-lunge', sets: 3, reps: '10/sisi' },
             { exerciseId: 'ex-russian', sets: 3, reps: '20 total' }
           ]
@@ -1079,10 +1126,10 @@
       ];
 
       var POSE_OPTIONS = [
-        { value: 'bench_flat', label: 'Bench Press Datar' },
-        { value: 'bench_incline', label: 'Incline Bench Press' },
-        { value: 'row_bench', label: 'Row Satu Tangan (Bangku)' },
-        { value: 'row_bent', label: 'Bent-Over Row' },
+        { value: 'floor_press', label: 'Floor Press (Lantai/Matras)' },
+        { value: 'floor_fly', label: 'Floor Fly (Lantai/Matras)' },
+        { value: 'row_tripod', label: 'Tripod Row (Topang Paha)' },
+        { value: 'row_bent', label: 'Bent-Over Row (Berdiri)' },
         { value: 'ohp', label: 'Overhead Press (Berdiri)' },
         { value: 'lat_raise', label: 'Lateral Raise' },
         { value: 'rear_delt', label: 'Rear Delt Fly' },
@@ -1092,7 +1139,7 @@
         { value: 'goblet_squat', label: 'Goblet Squat' },
         { value: 'rdl', label: 'Romanian Deadlift' },
         { value: 'lunge', label: 'Lunges' },
-        { value: 'bulgarian', label: 'Bulgarian Split Squat' },
+        { value: 'split_squat', label: 'Split Squat (Lantai)' },
         { value: 'russian_twist', label: 'Russian Twist (Matras)' }
       ];
 
@@ -1132,6 +1179,46 @@
         return JSON.parse(JSON.stringify(obj));
       }
 
+      // Migrasi otomatis data lama (yang masih berisi gerakan bangku) tanpa menghapus riwayat latihan
+      function migrateBenchExercises() {
+        var legacyPoses = {
+          bench_flat: 'ex-bench',
+          bench_incline: 'ex-incline',
+          row_bench: 'ex-row-one',
+          bulgarian: 'ex-bulgarian'
+        };
+        var defaultById = {};
+        DEFAULT_EXERCISES.forEach(function (d) { defaultById[d.id] = d; });
+
+        var changed = false;
+        state.exercises = state.exercises.map(function (ex) {
+          if (legacyPoses[ex.pose] && defaultById[ex.id]) {
+            changed = true;
+            return deepClone(defaultById[ex.id]);
+          }
+          return ex;
+        });
+
+        // Perbarui nama & deskripsi program bawaan jika masih versi lama
+        state.programs = state.programs.map(function (p) {
+          if (p.id === 'prog-full' && p.name === 'Full Body Foundation') {
+            changed = true;
+            return deepClone(DEFAULT_PROGRAMS[0]);
+          }
+          if (p.id === 'prog-upper' && p.exercises && p.exercises.length === 6) {
+            changed = true;
+            return deepClone(DEFAULT_PROGRAMS[1]);
+          }
+          if (p.id === 'prog-lower' && p.desc && p.desc.indexOf('tanpa alat tambahan') === -1) {
+            changed = true;
+            return deepClone(DEFAULT_PROGRAMS[2]);
+          }
+          return p;
+        });
+
+        return changed;
+      }
+
       function initState() {
         var saved = Storage.load();
         if (saved && typeof saved === 'object') {
@@ -1145,6 +1232,7 @@
             : deepClone(DEFAULT_PROGRAMS);
           state.history = Array.isArray(saved.history) ? saved.history : [];
           state.pdfBookmarks = saved.pdfBookmarks && typeof saved.pdfBookmarks === 'object' ? saved.pdfBookmarks : {};
+          migrateBenchExercises();
         } else {
           state.theme = 'dark';
           state.restDefault = 60;
@@ -1236,7 +1324,7 @@
       }
 
       // ==========================================================
-      // MESIN SVG ANATOMIS / ATLETIS PARAMETRIK (2 POSE: 0=AWAL, 1=AKHIR)
+      // MESIN SVG ANATOMIS / ATLETIS TANPA BANGKU (2 POSE: 0=AWAL, 1=AKHIR)
       // ==========================================================
       function drawDumbbell3D(x, y, angle) {
         return '<g transform="translate(' + x + ',' + y + ') rotate(' + (angle || 0) + ')">' +
@@ -1274,8 +1362,13 @@
       }
 
       function renderAnatomicalSVG(pose, phase, primaryZone, secondaryZone) {
+        // Petakan pose lama (jika ada dari gerakan kustom sebelumnya) ke pose tanpa bangku
+        if (pose === 'bench_flat') pose = 'floor_press';
+        if (pose === 'bench_incline') pose = 'floor_fly';
+        if (pose === 'row_bench') pose = 'row_tripod';
+        if (pose === 'bulgarian') pose = 'split_squat';
+
         var p = phase ? 1 : 0;
-        var uid = 'g' + Math.floor(Math.random() * 100000);
         var defs =
           '<defs>' +
           '<linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">' +
@@ -1297,7 +1390,7 @@
           '</defs>';
 
         var bg = '<rect width="200" height="190" rx="12" fill="none"/>' +
-          '<ellipse cx="100" cy="176" rx="68" ry="6" fill="rgba(148,163,184,0.18)"/>';
+          '<ellipse cx="100" cy="176" rx="70" ry="6" fill="rgba(148,163,184,0.18)"/>';
 
         var body = '';
         var arrow = '';
@@ -1309,78 +1402,100 @@
         var cLegs = getZoneColor('legs', primaryZone, secondaryZone);
         var cCore = getZoneColor('core', primaryZone, secondaryZone);
 
-        if (pose === 'bench_flat' || pose === 'bench_incline') {
-          var inc = pose === 'bench_incline';
-          // Bench
-          body += inc
-            ? '<path d="M 38 142 L 154 142 L 154 150 L 38 150 Z" fill="#475569"/>' +
-              '<line x1="52" y1="150" x2="46" y2="174" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>' +
-              '<line x1="142" y1="150" x2="148" y2="174" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>' +
-              '<path d="M 46 138 L 96 92 L 106 100 L 56 144 Z" fill="#334155" stroke="#64748b" stroke-width="1"/>'
-            : '<rect x="34" y="132" width="128" height="12" rx="4" fill="#334155" stroke="#64748b" stroke-width="1"/>' +
-              '<line x1="48" y1="144" x2="44" y2="174" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>' +
-              '<line x1="146" y1="144" x2="150" y2="174" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>';
+        if (pose === 'floor_press' || pose === 'floor_fly') {
+          var isFly = pose === 'floor_fly';
+          // Matras lantai tipis (tanpa bangku)
+          body += '<rect x="20" y="164" width="160" height="8" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>';
 
-          var headX = inc ? 60 : 50, headY = inc ? 86 : 118;
-          var shX = inc ? 74 : 72, shY = inc ? 102 : 122;
-          var hipX = inc ? 106 : 122, hipY = inc ? 132 : 126;
-          var kneeX = 148, kneeY = 136;
-          var footX = 154, footY = 172;
-          var elbowX = p ? (inc ? 86 : 82) : (inc ? 68 : 68);
-          var elbowY = p ? (inc ? 70 : 88) : (inc ? 114 : 138);
-          var handX = p ? (inc ? 90 : 84) : (inc ? 82 : 80);
-          var handY = p ? (inc ? 44 : 58) : (inc ? 92 : 114);
+          var headX = 44, headY = 152;
+          var shX = 68, shY = 154;
+          var hipX = 114, hipY = 156;
+          var kneeX = 142, kneeY = 122;
+          var footX = 160, footY = 162;
 
+          // Tungkai menekuk menapak di matras
           body += drawLimb(hipX, hipY, kneeX, kneeY, 10, 7, 'url(#shortsGrad)');
           body += drawLimb(kneeX, kneeY, footX, footY, 6.5, 4.5, cLegs);
           body += '<ellipse cx="' + (footX + 6) + '" cy="' + footY + '" rx="9" ry="4" fill="#1e293b"/>';
-          body += drawLimb(shX, shY, hipX, hipY, 12, 10, cCore);
-          body += '<ellipse cx="' + (shX + 10) + '" cy="' + (shY + 4) + '" rx="14" ry="8" fill="' + cChest + '"' + getZoneFilter('chest', primaryZone) + '/>';
+
+          // Torso berbaring rata di matras
+          body += drawLimb(shX, shY, hipX, hipY, 11.5, 9.5, cCore);
+          body += '<ellipse cx="' + (shX + 12) + '" cy="' + (shY - 6) + '" rx="14" ry="8" fill="' + cChest + '"' + getZoneFilter('chest', primaryZone) + '/>';
           body += '<circle cx="' + headX + '" cy="' + headY + '" r="10.5" fill="url(#skinGrad)" stroke="#475569" stroke-width="1"/>';
+
+          var elbowX, elbowY, handX, handY, dbAng = 0;
+          if (isFly) {
+            // Floor Fly: fase 0 membuka lebar rendah di atas lantai, fase 1 menyatu tinggi di atas dada
+            elbowX = p ? 76 : 56;
+            elbowY = p ? 118 : 152;
+            handX = p ? 78 : 40;
+            handY = p ? 86 : 134;
+            dbAng = p ? 90 : 25;
+            // Lengan jauh (simetris) untuk kesan membuka/memeluk
+            body += drawLimb(shX + 4, shY - 2, p ? 86 : 94, p ? 118 : 148, 6.5, 5, 'url(#skinGrad)');
+            body += drawLimb(p ? 86 : 94, p ? 118 : 148, p ? 84 : 110, p ? 86 : 130, 5, 4, 'url(#skinGrad)');
+            body += drawDumbbell3D(p ? 84 : 110, p ? 86 : 130, p ? 90 : -25);
+          } else {
+            // Floor Press: fase 0 siku menyentuh matras, fase 1 dorong lurus ke atas
+            elbowX = p ? 76 : 64;
+            elbowY = p ? 118 : 158;
+            handX = p ? 78 : 76;
+            handY = p ? 86 : 130;
+          }
+
           body += drawLimb(shX, shY, elbowX, elbowY, 7, 5.5, cTri);
           body += drawLimb(elbowX, elbowY, handX, handY, 5.5, 4.2, 'url(#skinGrad)');
           body += '<circle cx="' + shX + '" cy="' + shY + '" r="7.5" fill="' + cShld + '"' + getZoneFilter('shoulders', primaryZone) + '/>';
-          body += drawDumbbell3D(handX, handY, 0);
-          arrow = p
-            ? '<path d="M ' + (handX + 22) + ' ' + (handY + 34) + ' L ' + (handX + 22) + ' ' + (handY + 6) + '" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/><polygon points="' + (handX + 22) + ',' + handY + ' ' + (handX + 17) + ',' + (handY + 8) + ' ' + (handX + 27) + ',' + (handY + 8) + '" fill="#10b981"/>'
-            : '<path d="M ' + (handX + 22) + ' ' + (handY - 6) + ' L ' + (handX + 22) + ' ' + (handY - 30) + '" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/><polygon points="' + (handX + 22) + ',' + (handY - 36) + ' ' + (handX + 17) + ',' + (handY - 28) + ' ' + (handX + 27) + ',' + (handY - 28) + '" fill="#10b981"/>';
-        } else if (pose === 'row_bench' || pose === 'row_bent' || pose === 'rear_delt') {
-          var isBench = pose === 'row_bench';
-          if (isBench) {
-            body += '<rect x="34" y="128" width="100" height="11" rx="4" fill="#334155" stroke="#64748b" stroke-width="1"/>' +
-              '<line x1="46" y1="139" x2="42" y2="174" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>' +
-              '<line x1="122" y1="139" x2="126" y2="174" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>';
+          body += drawDumbbell3D(handX, handY, dbAng);
+
+          arrow = isFly
+            ? '<path d="M 44 114 Q 62 76 88 76" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/><polygon points="94,76 85,71 85,81" fill="#10b981"/>'
+            : '<path d="M 104 128 L 104 88" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/><polygon points="104,' + (p ? '82' : '134') + ' 99,' + (p ? '91' : '125') + ' 109,' + (p ? '91' : '125') + '" fill="#10b981"/>';
+
+        } else if (pose === 'row_tripod' || pose === 'row_bent' || pose === 'rear_delt') {
+          var isTripod = pose === 'row_tripod';
+          var shX = 76, shY = 88;
+          var hipX = 128, hipY = 104;
+          var headX = 56, headY = 80;
+
+          if (isTripod) {
+            // Kaki depan menumpu, kaki belakang mundur (kuda-kuda tanpa bangku)
+            body += drawLimb(hipX, hipY, 146, 138, 9.5, 7, 'url(#shortsGrad)');
+            body += drawLimb(146, 138, 160, 172, 6, 4.2, 'url(#skinGrad)');
+            body += '<ellipse cx="164" cy="172" rx="8" ry="4" fill="#1e293b"/>';
+            // Kaki depan (tempat tangan bebas menumpu di paha)
+            body += drawLimb(hipX, hipY, 96, 132, 10, 7.5, 'url(#shortsGrad)');
+            body += drawLimb(96, 132, 92, 172, 6.5, 4.5, cLegs);
+            body += '<ellipse cx="86" cy="172" rx="9" ry="4" fill="#1e293b"/>';
+            // Tangan penopang di paha depan
+            body += drawLimb(shX + 2, shY + 4, 88, 126, 5.5, 4.2, 'url(#skinGrad)');
+          } else {
+            // Bent-over stance
+            body += drawLimb(hipX, hipY, 134, 136, 10, 7, 'url(#shortsGrad)');
+            body += drawLimb(134, 136, 146, 172, 6.5, 4.5, cLegs);
+            body += '<ellipse cx="152" cy="172" rx="9" ry="4" fill="#1e293b"/>';
           }
-          var shX = 76, shY = isBench ? 90 : 88;
-          var hipX = 128, hipY = isBench ? 96 : 104;
-          var headX = 56, headY = 82;
-          // legs
-          body += drawLimb(hipX, hipY, 134, 136, 10, 7, 'url(#shortsGrad)');
-          body += drawLimb(134, 136, 146, 172, 6.5, 4.5, cLegs);
-          if (isBench) {
-            body += drawLimb(hipX - 6, hipY + 4, 106, 126, 9, 6.5, 'url(#shortsGrad)');
-            body += drawLimb(106, 126, 124, 126, 5.5, 4, 'url(#skinGrad)');
-            body += drawLimb(shX - 6, shY + 4, 62, 126, 5.5, 4, 'url(#skinGrad)');
-          }
-          body += '<ellipse cx="152" cy="172" rx="9" ry="4" fill="#1e293b"/>';
-          // torso
+
+          // Torso
           body += drawLimb(shX, shY, hipX, hipY, 12, 10, cBack);
           body += '<ellipse cx="' + ((shX + hipX) / 2) + '" cy="' + ((shY + hipY) / 2 - 4) + '" rx="22" ry="7.5" fill="' + cBack + '"' + getZoneFilter('back', primaryZone) + '/>';
           body += '<circle cx="' + headX + '" cy="' + headY + '" r="10.5" fill="url(#skinGrad)" stroke="#475569" stroke-width="1"/>';
-          // working arm
+
+          // Working arm
           var elX, elY, haX, haY;
           if (pose === 'rear_delt') {
             elX = p ? 86 : 78; elY = p ? 62 : 118;
             haX = p ? 98 : 80; haY = p ? 44 : 146;
           } else {
-            elX = p ? 104 : 78; elY = p ? 78 : 120;
-            haX = p ? 106 : 80; haY = p ? 106 : 148;
+            elX = p ? 104 : 74; elY = p ? 78 : 120;
+            haX = p ? 106 : 72; haY = p ? 106 : 148;
           }
           body += drawLimb(shX, shY, elX, elY, 7, 5.5, cBic);
           body += drawLimb(elX, elY, haX, haY, 5.5, 4.2, 'url(#skinGrad)');
           body += '<circle cx="' + shX + '" cy="' + shY + '" r="7.5" fill="' + cShld + '"' + getZoneFilter('shoulders', primaryZone) + '/>';
           body += drawDumbbell3D(haX, haY, 0);
-          arrow = '<path d="M 60 144 L 60 104" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/><polygon points="60,98 55,107 65,107" fill="#10b981"/>';
+          arrow = '<path d="M 52 144 L 52 104" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/><polygon points="52,98 47,107 57,107" fill="#10b981"/>';
+
         } else if (pose === 'russian_twist') {
           body += '<rect x="26" y="164" width="148" height="8" rx="4" fill="#334155"/>';
           var hipX = 96, hipY = 152;
@@ -1398,7 +1513,8 @@
           body += drawLimb(p ? 92 : 68, 120, haX, haY, 5, 4.2, 'url(#skinGrad)');
           body += drawDumbbell3D(haX, haY, p ? 25 : -25);
           arrow = '<path d="M 74 100 Q 98 86 122 100" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/><polygon points="126,102 117,104 121,95" fill="#10b981"/>';
-        } else if (pose === 'goblet_squat' || pose === 'rdl' || pose === 'lunge' || pose === 'bulgarian') {
+
+        } else if (pose === 'goblet_squat' || pose === 'rdl' || pose === 'lunge' || pose === 'split_squat') {
           var shX = 100, shY = 58, hipX = 100, hipY = 104;
           var kn1X = 108, kn1Y = 138, ft1X = 108, ft1Y = 172;
           var kn2X = 90, kn2Y = 138, ft2X = 90, ft2Y = 172;
@@ -1417,24 +1533,20 @@
             kn1X = 98; kn1Y = 138; ft1X = 96; ft1Y = 172;
             kn2X = 92; kn2Y = 138; ft2X = 88; ft2Y = 172;
             haX = p ? 124 : 108; haY = p ? 142 : 108;
-          } else if (pose === 'lunge' || pose === 'bulgarian') {
-            if (pose === 'bulgarian') {
-              body += '<rect x="30" y="136" width="44" height="10" rx="3" fill="#334155" stroke="#64748b"/>' +
-                '<line x1="40" y1="146" x2="38" y2="174" stroke="#64748b" stroke-width="4"/>' +
-                '<line x1="64" y1="146" x2="66" y2="174" stroke="#64748b" stroke-width="4"/>';
-            }
+          } else if (pose === 'lunge' || pose === 'split_squat') {
+            // Kedua kaki di lantai (split squat statis / lunge tanpa bangku)
             shX = 104; shY = p ? 82 : 56;
             hipX = 102; hipY = p ? 124 : 102;
-            kn1X = p ? 138 : 124; kn1Y = p ? 126 : 138;
+            kn1X = p ? 138 : 128; kn1Y = p ? 126 : 138;
             ft1X = 138; ft1Y = 172;
-            kn2X = p ? 88 : 82; kn2Y = p ? 162 : 138;
-            ft2X = pose === 'bulgarian' ? 54 : 62;
-            ft2Y = pose === 'bulgarian' ? 136 : 172;
+            kn2X = p ? 88 : 80; kn2Y = p ? 162 : 138;
+            ft2X = 60; ft2Y = 172;
             haX = 108; haY = p ? 146 : 124;
           }
           // back leg
           body += drawLimb(hipX, hipY, kn2X, kn2Y, 9.5, 7, 'url(#shortsGrad)');
           body += drawLimb(kn2X, kn2Y, ft2X, ft2Y, 6, 4.2, 'url(#skinGrad)');
+          body += '<ellipse cx="' + (ft2X + 3) + '" cy="' + ft2Y + '" rx="8" ry="4" fill="#1e293b"/>';
           // front leg (highlighted)
           body += drawLimb(hipX, hipY, kn1X, kn1Y, 10.5, 7.5, cLegs);
           body += '<ellipse cx="' + ((hipX + kn1X) / 2) + '" cy="' + ((hipY + kn1Y) / 2) + '" rx="9" ry="15" fill="' + cLegs + '"' + getZoneFilter('legs', primaryZone) + ' opacity="0.7"/>';
@@ -1448,10 +1560,9 @@
           body += drawLimb((shX + haX) / 2, (shY + haY) / 2 + 4, haX, haY, 5, 4.2, 'url(#skinGrad)');
           body += drawDumbbell3D(haX, haY, pose === 'goblet_squat' ? 90 : 0);
           arrow = '<path d="M 164 82 L 164 134" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/><polygon points="164,' + (p ? '76' : '140') + ' 159,' + (p ? '85' : '131') + ' 169,' + (p ? '85' : '131') + '" fill="#10b981"/>';
+
         } else {
           // Standing upper body: ohp, lat_raise, curl, hammer, tricep_oh
-          var cx = 100;
-          // legs
           body += drawLimb(91, 106, 89, 140, 9.5, 7, 'url(#shortsGrad)');
           body += drawLimb(109, 106, 111, 140, 9.5, 7, 'url(#shortsGrad)');
           body += drawLimb(89, 140, 87, 172, 6, 4.5, 'url(#skinGrad)');
@@ -1480,7 +1591,6 @@
             rElX = 112; rElY = 36; rHaX = 100; rHaY = p ? 14 : 46;
             dbAng = 90;
           } else {
-            // curl or hammer
             lElX = 76; lElY = 86;
             lHaX = p ? 76 : 74; lHaY = p ? 60 : 114;
             rElX = 124; rElY = 86;
@@ -1620,7 +1730,7 @@
         var html =
           '<div class="section-head">' +
           '<div><h2 class="section-title">Program Latihan</h2>' +
-          '<p class="section-sub">Pilih program untuk mulai mencatat beban &amp; repetisi.</p></div>' +
+          '<p class="section-sub">100% latihan dumbbell tanpa bangku — cukup berdiri &amp; matras.</p></div>' +
           '<button class="btn btn-primary btn-sm" type="button" data-action="open-add-program">+ Program Kustom</button>' +
           '</div>' +
           '<div class="grid-cards">';
@@ -1840,7 +1950,7 @@
         var html =
           '<div class="section-head">' +
           '<div><h2 class="section-title">Pustaka Gerakan (' + state.exercises.length + ')</h2>' +
-          '<p class="section-sub">Ketuk gerakan untuk panduan anatomis 2 posisi &amp; animasi.</p></div>' +
+          '<p class="section-sub">Semua gerakan tanpa bangku — ketuk untuk panduan anatomis.</p></div>' +
           '<button class="btn btn-primary btn-sm" type="button" data-action="open-add-exercise">+ Gerakan</button>' +
           '</div>' +
           '<div class="field"><input class="input" type="search" placeholder="Cari gerakan dumbbell..." value="' + esc(ui.exSearch) + '" data-input="search-ex" /></div>' +
@@ -1955,7 +2065,6 @@
           return '<option value="' + esc(ex.id) + '"' + (ui.progExId === ex.id ? ' selected' : '') + '>' + esc(ex.name) + '</option>';
         }).join('');
 
-        // Gather chart points
         var points = [];
         state.history.forEach(function (h) {
           (h.entries || []).forEach(function (en) {
@@ -2283,7 +2392,7 @@
           '<div class="field"><label>Otot Pendukung</label><input class="input" name="secondary" placeholder="Contoh: Trisep, Core"/></div>' +
           '<div class="field"><label>Template Ilustrasi Anatomis</label><select class="select" name="pose" id="customExPose">' + opts + '</select></div>' +
           '<div class="anat-panel" id="customPosePreview" style="margin-bottom:12px;">' +
-          renderAnatomicalSVG('bench_flat', 1, 'chest', 'triceps') +
+          renderAnatomicalSVG('floor_press', 1, 'chest', 'triceps') +
           '</div>' +
           '<div class="field"><label>Panduan Singkat</label><textarea class="textarea" name="tips" placeholder="Tuliskan langkah atau catatan teknik gerakan..."></textarea></div>' +
           '<button class="btn btn-primary btn-block" type="submit">Simpan Gerakan</button>' +
@@ -2437,7 +2546,7 @@
             state.history.push({
               id: 'sample-' + Date.now() + '-' + idx,
               date: new Date(base + idx * 4 * 86400000).toISOString(),
-              programName: 'Full Body Foundation (Contoh)',
+              programName: 'Full Body (Tanpa Bangku) - Contoh',
               durationMin: 35 + idx * 2,
               totalSets: 9,
               totalVolume: Math.round(w * 10 * 3 + (w + 2) * 12 * 3 + w * 10 * 3),
@@ -2689,7 +2798,7 @@
           var exName = String(fd2.get('name') || '').trim();
           var muscle = String(fd2.get('muscle') || 'Dada');
           var sec = String(fd2.get('secondary') || '').trim();
-          var pose = String(fd2.get('pose') || 'bench_flat');
+          var pose = String(fd2.get('pose') || 'floor_press');
           var tips = String(fd2.get('tips') || '').trim();
           if (!exName) return;
 

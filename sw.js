@@ -1,6 +1,6 @@
 // Service Worker untuk DumbbellLog (100% Offline PWA)
-// Naikkan versi cache (mis. v2, v3) setiap kali Anda memperbarui index.html
-const CACHE_NAME = 'dumbbelllog-cache-v1';
+// Versi v2: Gerakan tanpa bangku + proteksi anti-select text / Touch to Search
+const CACHE_NAME = 'dumbbelllog-cache-v2';
 
 const PRECACHE_ASSETS = [
   './',
