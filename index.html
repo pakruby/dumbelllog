@@ -210,6 +210,57 @@
 
     .nav-ico { font-size: 18px; line-height: 1; }
 
+    /* Hero Greeting & Motivation Card */
+    .greeting-card {
+      background: linear-gradient(135deg, var(--bg-elev) 0%, var(--bg-soft) 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .greeting-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .greeting-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .greeting-quote {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .quote-refresh-btn {
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .quote-refresh-btn:active { transform: scale(0.95); }
+
     .section-head {
       display: flex;
       align-items: center;
@@ -426,30 +477,107 @@
 
     .ex-info { flex: 1; min-width: 0; }
 
-    /* Active Session */
+    /* Active Session & Circular Countdown Timer */
     .session-banner {
+      position: sticky;
+      top: calc(var(--header-h) + 6px);
+      z-index: 20;
       background: var(--bg-elev);
       border: 1px solid var(--accent);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 12px 14px;
       margin-bottom: 14px;
+      box-shadow: var(--shadow);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .timer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
+    .session-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .session-prog-name {
+      margin: 4px 0 0;
+      font-size: 16px;
       font-weight: 700;
-      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .session-timer-status {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .timer-ring-svg {
+      width: 74px;
+      height: 74px;
+      transform: rotate(-90deg);
+      display: block;
+      pointer-events: none;
+    }
+
+    .timer-ring-track {
+      fill: none;
+      stroke: var(--bg-soft);
+      stroke-width: 7;
+    }
+
+    .timer-ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+    }
+
+    .timer-ring-progress.ending {
+      stroke: var(--warn);
+    }
+
+    .timer-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .timer-ring-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-ring-num.ending {
+      color: var(--warn);
+    }
+
+    .timer-ring-unit {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
     }
 
     .set-table {
@@ -462,8 +590,8 @@
 
     .set-row {
       display: grid;
-      grid-template-columns: 36px 1fr 1fr 44px;
-      gap: 8px;
+      grid-template-columns: 24px minmax(98px, 1.35fr) minmax(56px, 0.8fr) 42px;
+      gap: 6px;
       align-items: center;
     }
 
@@ -481,20 +609,49 @@
       color: var(--text-muted);
     }
 
+    .weight-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      min-height: 42px;
+    }
+
+    .weight-opt {
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 34px;
+      padding: 0 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .weight-opt.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
     .set-input {
       min-height: 42px;
       width: 100%;
-      padding: 6px 8px;
+      padding: 6px 4px;
       text-align: center;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .set-check {
-      width: 44px;
+      width: 42px;
       height: 42px;
       border-radius: 9px;
       border: 1px solid var(--border);
@@ -511,8 +668,12 @@
       color: #ffffff;
     }
 
-    .set-row.done-row .set-input {
+    .set-row.done-row .set-input,
+    .set-row.done-row .weight-toggle {
       border-color: var(--accent);
+    }
+
+    .set-row.done-row .set-input {
       background: var(--accent-soft);
     }
 
@@ -673,12 +834,6 @@
       color: var(--text);
     }
 
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 18px 0;
-    }
-
     .toast {
       position: fixed;
       left: 50%;
@@ -823,6 +978,36 @@
         }
       });
 
+      // ==========================================================
+      // SAPAAN & KATA MOTIVASI LATIHAN
+      // ==========================================================
+      var MOTIVATION_QUOTES = [
+        'Konsistensi mengalahkan intensitas sesaat. Satu set lagi lebih baik daripada tidak sama sekali.',
+        'Dumbbell 5 kg atau 10 kg terasa ringan ketika disiplin Anda lebih berat dari rasa malas.',
+        'Setiap repetisi yang rapi hari ini adalah investasi kekuatan untuk esok hari.',
+        'Tidak perlu alat mewah—cukup niat, teknik benar, dan ketekunan untuk membangun tubuh bugar.',
+        'Fokus pada kontrol gerakan, atur napas, dan rasakan otot bekerja di setiap hitungan.',
+        'Latihan terbaik adalah latihan yang benar-benar Anda selesaikan hari ini.',
+        'Otot tidak tumbuh dari rencana, melainkan dari keringat dan repetisi yang tuntas.',
+        'Jaga postur, nikmati prosesnya—progres kecil yang rutin selalu membuahkan hasil besar.',
+        'Tubuh yang kuat mendukung pikiran yang tenang dan produktif sepanjang hari.',
+        'Mulai saja set pertama; biasanya energi dan semangat akan menyusul setelahnya.'
+      ];
+
+      function getGreetingInfo() {
+        var h = new Date().getHours();
+        if (h >= 4 && h < 11) {
+          return { icon: '☀️', text: 'Semangat Pagi, Pak Ruby!' };
+        }
+        if (h >= 11 && h < 15) {
+          return { icon: '🌤️', text: 'Semangat Siang, Pak Ruby!' };
+        }
+        if (h >= 15 && h < 18) {
+          return { icon: '🌇', text: 'Semangat Sore, Pak Ruby!' };
+        }
+        return { icon: '🌙', text: 'Semangat Malam, Pak Ruby!' };
+      }
+
       var STORAGE_KEY = 'dumbbelllog_state_v3';
       var memoryFallback = null;
 
@@ -840,9 +1025,7 @@
           memoryFallback = data;
           try {
             window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-          } catch (e) {
-            // fallback ke memori jika storage dibatasi
-          }
+          } catch (e) {}
         },
         clear: function () {
           memoryFallback = null;
@@ -944,7 +1127,7 @@
             'Angkat kedua lengan ke samping hingga sejajar bahu (membentuk huruf T).',
             'Turunkan secara perlahan 2-3 detik tanpa menjatuhkan beban.'
           ],
-          tips: 'Gunakan beban sedang agar bahu tidak terangkat ke telinga.'
+          tips: 'Gunakan beban 5 kg terlebih dahulu agar bahu tidak terangkat ke telinga.'
         },
         {
           id: 'ex-rear-delt',
@@ -1089,12 +1272,12 @@
           name: 'Full Body (Tanpa Bangku)',
           desc: 'Latihan seluruh tubuh 3x seminggu — cukup dumbbell & matras.',
           exercises: [
-            { exerciseId: 'ex-goblet', sets: 3, reps: '10-12' },
-            { exerciseId: 'ex-bench', sets: 3, reps: '8-12' },
-            { exerciseId: 'ex-row-one', sets: 3, reps: '10/sisi' },
-            { exerciseId: 'ex-ohp', sets: 3, reps: '8-10' },
-            { exerciseId: 'ex-rdl', sets: 3, reps: '10-12' },
-            { exerciseId: 'ex-russian', sets: 3, reps: '16 total' }
+            { exerciseId: 'ex-goblet', sets: 3, reps: '12' },
+            { exerciseId: 'ex-bench', sets: 3, reps: '12' },
+            { exerciseId: 'ex-row-one', sets: 3, reps: '12/sisi' },
+            { exerciseId: 'ex-ohp', sets: 3, reps: '12' },
+            { exerciseId: 'ex-rdl', sets: 3, reps: '12' },
+            { exerciseId: 'ex-russian', sets: 3, reps: '12/sisi' }
           ]
         },
         {
@@ -1102,13 +1285,13 @@
           name: 'Upper Body Push & Pull',
           desc: 'Fokus dada, punggung, bahu, bisep, dan trisep di rumah.',
           exercises: [
-            { exerciseId: 'ex-bench', sets: 3, reps: '8-12' },
-            { exerciseId: 'ex-incline', sets: 3, reps: '10-12' },
-            { exerciseId: 'ex-row-bent', sets: 3, reps: '10-12' },
-            { exerciseId: 'ex-lat-raise', sets: 3, reps: '12-15' },
-            { exerciseId: 'ex-rear-delt', sets: 3, reps: '12-15' },
-            { exerciseId: 'ex-bicep', sets: 3, reps: '10-12' },
-            { exerciseId: 'ex-tricep', sets: 3, reps: '10-12' }
+            { exerciseId: 'ex-bench', sets: 3, reps: '12' },
+            { exerciseId: 'ex-incline', sets: 3, reps: '12' },
+            { exerciseId: 'ex-row-bent', sets: 3, reps: '12' },
+            { exerciseId: 'ex-lat-raise', sets: 3, reps: '12' },
+            { exerciseId: 'ex-rear-delt', sets: 3, reps: '12' },
+            { exerciseId: 'ex-bicep', sets: 3, reps: '12' },
+            { exerciseId: 'ex-tricep', sets: 3, reps: '12' }
           ]
         },
         {
@@ -1116,11 +1299,11 @@
           name: 'Lower Body & Core',
           desc: 'Penguatan paha, hamstring, glutes, dan stabilitas inti tanpa alat tambahan.',
           exercises: [
-            { exerciseId: 'ex-goblet', sets: 4, reps: '10-12' },
-            { exerciseId: 'ex-rdl', sets: 4, reps: '10-12' },
-            { exerciseId: 'ex-bulgarian', sets: 3, reps: '10/sisi' },
-            { exerciseId: 'ex-lunge', sets: 3, reps: '10/sisi' },
-            { exerciseId: 'ex-russian', sets: 3, reps: '20 total' }
+            { exerciseId: 'ex-goblet', sets: 4, reps: '12' },
+            { exerciseId: 'ex-rdl', sets: 4, reps: '12' },
+            { exerciseId: 'ex-bulgarian', sets: 3, reps: '12/sisi' },
+            { exerciseId: 'ex-lunge', sets: 3, reps: '12/sisi' },
+            { exerciseId: 'ex-russian', sets: 3, reps: '12/sisi' }
           ]
         }
       ];
@@ -1143,6 +1326,9 @@
         { value: 'russian_twist', label: 'Russian Twist (Matras)' }
       ];
 
+      var RING_RADIUS = 32;
+      var RING_CIRC = 2 * Math.PI * RING_RADIUS;
+
       // ==========================================================
       // APPLICATION STATE
       // ==========================================================
@@ -1158,8 +1344,10 @@
       var ui = {
         activeTab: 'latihan',
         activeSession: null,
+        restTotal: 60,
         restRemaining: 0,
         restInterval: null,
+        quoteIndex: new Date().getDate() % MOTIVATION_QUOTES.length,
         exFilter: 'Semua',
         exSearch: '',
         progExId: 'ex-bench',
@@ -1179,8 +1367,13 @@
         return JSON.parse(JSON.stringify(obj));
       }
 
-      // Migrasi otomatis data lama (yang masih berisi gerakan bangku) tanpa menghapus riwayat latihan
-      function migrateBenchExercises() {
+      function normalizeAllowedWeight(val) {
+        var n = Number(val);
+        return n >= 7.5 ? 10 : 5;
+      }
+
+      // Migrasi otomatis data lama (gerakan bangku & target rep default 12) tanpa menghapus riwayat
+      function migrateLegacyData() {
         var legacyPoses = {
           bench_flat: 'ex-bench',
           bench_incline: 'ex-incline',
@@ -1190,33 +1383,22 @@
         var defaultById = {};
         DEFAULT_EXERCISES.forEach(function (d) { defaultById[d.id] = d; });
 
-        var changed = false;
         state.exercises = state.exercises.map(function (ex) {
           if (legacyPoses[ex.pose] && defaultById[ex.id]) {
-            changed = true;
             return deepClone(defaultById[ex.id]);
           }
           return ex;
         });
 
-        // Perbarui nama & deskripsi program bawaan jika masih versi lama
+        var defaultProgById = {};
+        DEFAULT_PROGRAMS.forEach(function (p) { defaultProgById[p.id] = p; });
+
         state.programs = state.programs.map(function (p) {
-          if (p.id === 'prog-full' && p.name === 'Full Body Foundation') {
-            changed = true;
-            return deepClone(DEFAULT_PROGRAMS[0]);
-          }
-          if (p.id === 'prog-upper' && p.exercises && p.exercises.length === 6) {
-            changed = true;
-            return deepClone(DEFAULT_PROGRAMS[1]);
-          }
-          if (p.id === 'prog-lower' && p.desc && p.desc.indexOf('tanpa alat tambahan') === -1) {
-            changed = true;
-            return deepClone(DEFAULT_PROGRAMS[2]);
+          if (defaultProgById[p.id]) {
+            return deepClone(defaultProgById[p.id]);
           }
           return p;
         });
-
-        return changed;
       }
 
       function initState() {
@@ -1232,7 +1414,7 @@
             : deepClone(DEFAULT_PROGRAMS);
           state.history = Array.isArray(saved.history) ? saved.history : [];
           state.pdfBookmarks = saved.pdfBookmarks && typeof saved.pdfBookmarks === 'object' ? saved.pdfBookmarks : {};
-          migrateBenchExercises();
+          migrateLegacyData();
         } else {
           state.theme = 'dark';
           state.restDefault = 60;
@@ -1241,6 +1423,7 @@
           state.history = [];
           state.pdfBookmarks = {};
         }
+        ui.restTotal = state.restDefault;
         applyTheme();
         Storage.save(state);
       }
@@ -1314,12 +1497,12 @@
           var gain = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(880, ctx.currentTime);
-          gain.gain.setValueAtTime(0.12, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          osc.stop(ctx.currentTime + 0.36);
+          osc.stop(ctx.currentTime + 0.42);
         } catch (e) {}
       }
 
@@ -1362,7 +1545,6 @@
       }
 
       function renderAnatomicalSVG(pose, phase, primaryZone, secondaryZone) {
-        // Petakan pose lama (jika ada dari gerakan kustom sebelumnya) ke pose tanpa bangku
         if (pose === 'bench_flat') pose = 'floor_press';
         if (pose === 'bench_incline') pose = 'floor_fly';
         if (pose === 'row_bench') pose = 'row_tripod';
@@ -1404,7 +1586,6 @@
 
         if (pose === 'floor_press' || pose === 'floor_fly') {
           var isFly = pose === 'floor_fly';
-          // Matras lantai tipis (tanpa bangku)
           body += '<rect x="20" y="164" width="160" height="8" rx="4" fill="#334155" stroke="#475569" stroke-width="1"/>';
 
           var headX = 44, headY = 152;
@@ -1413,30 +1594,25 @@
           var kneeX = 142, kneeY = 122;
           var footX = 160, footY = 162;
 
-          // Tungkai menekuk menapak di matras
           body += drawLimb(hipX, hipY, kneeX, kneeY, 10, 7, 'url(#shortsGrad)');
           body += drawLimb(kneeX, kneeY, footX, footY, 6.5, 4.5, cLegs);
           body += '<ellipse cx="' + (footX + 6) + '" cy="' + footY + '" rx="9" ry="4" fill="#1e293b"/>';
 
-          // Torso berbaring rata di matras
           body += drawLimb(shX, shY, hipX, hipY, 11.5, 9.5, cCore);
           body += '<ellipse cx="' + (shX + 12) + '" cy="' + (shY - 6) + '" rx="14" ry="8" fill="' + cChest + '"' + getZoneFilter('chest', primaryZone) + '/>';
           body += '<circle cx="' + headX + '" cy="' + headY + '" r="10.5" fill="url(#skinGrad)" stroke="#475569" stroke-width="1"/>';
 
           var elbowX, elbowY, handX, handY, dbAng = 0;
           if (isFly) {
-            // Floor Fly: fase 0 membuka lebar rendah di atas lantai, fase 1 menyatu tinggi di atas dada
             elbowX = p ? 76 : 56;
             elbowY = p ? 118 : 152;
             handX = p ? 78 : 40;
             handY = p ? 86 : 134;
             dbAng = p ? 90 : 25;
-            // Lengan jauh (simetris) untuk kesan membuka/memeluk
             body += drawLimb(shX + 4, shY - 2, p ? 86 : 94, p ? 118 : 148, 6.5, 5, 'url(#skinGrad)');
             body += drawLimb(p ? 86 : 94, p ? 118 : 148, p ? 84 : 110, p ? 86 : 130, 5, 4, 'url(#skinGrad)');
             body += drawDumbbell3D(p ? 84 : 110, p ? 86 : 130, p ? 90 : -25);
           } else {
-            // Floor Press: fase 0 siku menyentuh matras, fase 1 dorong lurus ke atas
             elbowX = p ? 76 : 64;
             elbowY = p ? 118 : 158;
             handX = p ? 78 : 76;
@@ -1459,29 +1635,23 @@
           var headX = 56, headY = 80;
 
           if (isTripod) {
-            // Kaki depan menumpu, kaki belakang mundur (kuda-kuda tanpa bangku)
             body += drawLimb(hipX, hipY, 146, 138, 9.5, 7, 'url(#shortsGrad)');
             body += drawLimb(146, 138, 160, 172, 6, 4.2, 'url(#skinGrad)');
             body += '<ellipse cx="164" cy="172" rx="8" ry="4" fill="#1e293b"/>';
-            // Kaki depan (tempat tangan bebas menumpu di paha)
             body += drawLimb(hipX, hipY, 96, 132, 10, 7.5, 'url(#shortsGrad)');
             body += drawLimb(96, 132, 92, 172, 6.5, 4.5, cLegs);
             body += '<ellipse cx="86" cy="172" rx="9" ry="4" fill="#1e293b"/>';
-            // Tangan penopang di paha depan
             body += drawLimb(shX + 2, shY + 4, 88, 126, 5.5, 4.2, 'url(#skinGrad)');
           } else {
-            // Bent-over stance
             body += drawLimb(hipX, hipY, 134, 136, 10, 7, 'url(#shortsGrad)');
             body += drawLimb(134, 136, 146, 172, 6.5, 4.5, cLegs);
             body += '<ellipse cx="152" cy="172" rx="9" ry="4" fill="#1e293b"/>';
           }
 
-          // Torso
           body += drawLimb(shX, shY, hipX, hipY, 12, 10, cBack);
           body += '<ellipse cx="' + ((shX + hipX) / 2) + '" cy="' + ((shY + hipY) / 2 - 4) + '" rx="22" ry="7.5" fill="' + cBack + '"' + getZoneFilter('back', primaryZone) + '/>';
           body += '<circle cx="' + headX + '" cy="' + headY + '" r="10.5" fill="url(#skinGrad)" stroke="#475569" stroke-width="1"/>';
 
-          // Working arm
           var elX, elY, haX, haY;
           if (pose === 'rear_delt') {
             elX = p ? 86 : 78; elY = p ? 62 : 118;
@@ -1534,7 +1704,6 @@
             kn2X = 92; kn2Y = 138; ft2X = 88; ft2Y = 172;
             haX = p ? 124 : 108; haY = p ? 142 : 108;
           } else if (pose === 'lunge' || pose === 'split_squat') {
-            // Kedua kaki di lantai (split squat statis / lunge tanpa bangku)
             shX = 104; shY = p ? 82 : 56;
             hipX = 102; hipY = p ? 124 : 102;
             kn1X = p ? 138 : 128; kn1Y = p ? 126 : 138;
@@ -1543,33 +1712,27 @@
             ft2X = 60; ft2Y = 172;
             haX = 108; haY = p ? 146 : 124;
           }
-          // back leg
           body += drawLimb(hipX, hipY, kn2X, kn2Y, 9.5, 7, 'url(#shortsGrad)');
           body += drawLimb(kn2X, kn2Y, ft2X, ft2Y, 6, 4.2, 'url(#skinGrad)');
           body += '<ellipse cx="' + (ft2X + 3) + '" cy="' + ft2Y + '" rx="8" ry="4" fill="#1e293b"/>';
-          // front leg (highlighted)
           body += drawLimb(hipX, hipY, kn1X, kn1Y, 10.5, 7.5, cLegs);
           body += '<ellipse cx="' + ((hipX + kn1X) / 2) + '" cy="' + ((hipY + kn1Y) / 2) + '" rx="9" ry="15" fill="' + cLegs + '"' + getZoneFilter('legs', primaryZone) + ' opacity="0.7"/>';
           body += drawLimb(kn1X, kn1Y, ft1X, ft1Y, 6.5, 4.5, 'url(#skinGrad)');
           body += '<ellipse cx="' + (ft1X + 5) + '" cy="' + ft1Y + '" rx="9" ry="4" fill="#1e293b"/>';
-          // torso
           body += drawLimb(shX, shY, hipX, hipY, 12, 10, cCore);
           body += '<circle cx="' + (shX + (pose === 'rdl' && p ? 14 : 0)) + '" cy="' + (shY - (pose === 'rdl' && p ? 6 : 18)) + '" r="10.5" fill="url(#skinGrad)" stroke="#475569" stroke-width="1"/>';
-          // arm + dumbbell
           body += drawLimb(shX, shY, (shX + haX) / 2, (shY + haY) / 2 + 4, 6.5, 5, 'url(#skinGrad)');
           body += drawLimb((shX + haX) / 2, (shY + haY) / 2 + 4, haX, haY, 5, 4.2, 'url(#skinGrad)');
           body += drawDumbbell3D(haX, haY, pose === 'goblet_squat' ? 90 : 0);
           arrow = '<path d="M 164 82 L 164 134" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/><polygon points="164,' + (p ? '76' : '140') + ' 159,' + (p ? '85' : '131') + ' 169,' + (p ? '85' : '131') + '" fill="#10b981"/>';
 
         } else {
-          // Standing upper body: ohp, lat_raise, curl, hammer, tricep_oh
           body += drawLimb(91, 106, 89, 140, 9.5, 7, 'url(#shortsGrad)');
           body += drawLimb(109, 106, 111, 140, 9.5, 7, 'url(#shortsGrad)');
           body += drawLimb(89, 140, 87, 172, 6, 4.5, 'url(#skinGrad)');
           body += drawLimb(111, 140, 113, 172, 6, 4.5, 'url(#skinGrad)');
           body += '<ellipse cx="84" cy="173" rx="9" ry="4" fill="#1e293b"/>';
           body += '<ellipse cx="116" cy="173" rx="9" ry="4" fill="#1e293b"/>';
-          // V-taper torso
           body += '<path d="M 80 56 L 120 56 L 112 108 L 88 108 Z" fill="url(#skinGrad)" stroke="#475569" stroke-width="1" stroke-linejoin="round"/>';
           body += '<ellipse cx="91" cy="70" rx="9" ry="6.5" fill="' + cChest + '" opacity="0.85"/>';
           body += '<ellipse cx="109" cy="70" rx="9" ry="6.5" fill="' + cChest + '" opacity="0.85"/>';
@@ -1716,7 +1879,7 @@
       }
 
       // ==========================================================
-      // RENDER TAB 1: LATIHAN
+      // RENDER TAB 1: LATIHAN (SAPAAN + MOTIVASI + PROGRAM / SESI AKTIF)
       // ==========================================================
       function renderLatihanTab() {
         var container = document.getElementById('tab-latihan');
@@ -1727,10 +1890,21 @@
           return;
         }
 
+        var greet = getGreetingInfo();
+        var quote = MOTIVATION_QUOTES[ui.quoteIndex % MOTIVATION_QUOTES.length];
+
         var html =
+          '<section class="greeting-card" aria-label="Sapaan dan Motivasi">' +
+          '<div class="greeting-top">' +
+          '<h1 class="greeting-title">' + greet.icon + ' ' + esc(greet.text) + '</h1>' +
+          '<button class="quote-refresh-btn" type="button" data-action="next-quote" title="Ganti motivasi" aria-label="Ganti kata motivasi">↻</button>' +
+          '</div>' +
+          '<p class="greeting-quote" id="motivationQuoteText">"' + esc(quote) + '"</p>' +
+          '</section>' +
+
           '<div class="section-head">' +
           '<div><h2 class="section-title">Program Latihan</h2>' +
-          '<p class="section-sub">100% latihan dumbbell tanpa bangku — cukup berdiri &amp; matras.</p></div>' +
+          '<p class="section-sub">Dumbbell 5 kg &amp; 10 kg • Tanpa bangku • Default 12 repetisi.</p></div>' +
           '<button class="btn btn-primary btn-sm" type="button" data-action="open-add-program">+ Program Kustom</button>' +
           '</div>' +
           '<div class="grid-cards">';
@@ -1773,18 +1947,19 @@
           startedAt: Date.now(),
           entries: prog.exercises.map(function (item) {
             var last = getLastPerformance(item.exerciseId);
+            var defaultWeight = last ? normalizeAllowedWeight(last.weight) : 5;
             var sets = [];
             var count = Number(item.sets) || 3;
             for (var s = 0; s < count; s++) {
               sets.push({
-                weight: last ? last.weight : '',
-                reps: last ? last.reps : (String(item.reps || '10').replace(/[^0-9]/g, '') || '10'),
+                weight: defaultWeight,
+                reps: 12,
                 done: false
               });
             }
             return {
               exerciseId: item.exerciseId,
-              targetReps: item.reps || '10-12',
+              targetReps: item.reps || '12',
               lastText: last ? (last.weight + ' kg × ' + last.reps) : 'Belum ada data',
               sets: sets
             };
@@ -1794,22 +1969,48 @@
         renderLatihanTab();
       }
 
+      function getTimerVisualMetrics() {
+        var isRunning = ui.restRemaining > 0;
+        var total = ui.restTotal > 0 ? ui.restTotal : state.restDefault;
+        var shown = isRunning ? ui.restRemaining : state.restDefault;
+        var ratio = isRunning ? Math.max(0, Math.min(1, ui.restRemaining / total)) : 1;
+        var offset = RING_CIRC * (1 - ratio);
+        var ending = isRunning && ui.restRemaining <= 5;
+        return {
+          isRunning: isRunning,
+          shown: shown,
+          offset: offset.toFixed(2),
+          ending: ending
+        };
+      }
+
       function renderActiveSession(container) {
         var ses = ui.activeSession;
-        var restText = ui.restRemaining > 0
-          ? '⏱ Istirahat: ' + ui.restRemaining + ' dtk'
-          : '⏱ Timer Siap (' + state.restDefault + ' dtk)';
+        var tm = getTimerVisualMetrics();
 
         var html =
           '<div class="session-banner">' +
-          '<div><div class="badge">SESI AKTIF</div>' +
-          '<h2 class="section-title" style="margin-top:6px;">' + esc(ses.programName) + '</h2></div>' +
-          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-          '<div class="timer-pill" id="restTimerPill">' + restText + '</div>' +
-          (ui.restRemaining > 0
+          '<div class="timer-ring-wrap" aria-label="Timer Istirahat">' +
+          '<svg class="timer-ring-svg" viewBox="0 0 80 80">' +
+          '<circle class="timer-ring-track" cx="40" cy="40" r="' + RING_RADIUS + '"></circle>' +
+          '<circle id="timerRingProgress" class="timer-ring-progress' + (tm.ending ? ' ending' : '') + '" cx="40" cy="40" r="' + RING_RADIUS + '" stroke-dasharray="' + RING_CIRC.toFixed(2) + '" stroke-dashoffset="' + tm.offset + '"></circle>' +
+          '</svg>' +
+          '<div class="timer-ring-center">' +
+          '<span id="timerRingNum" class="timer-ring-num' + (tm.ending ? ' ending' : '') + '">' + tm.shown + '</span>' +
+          '<span class="timer-ring-unit">dtk</span>' +
+          '</div>' +
+          '</div>' +
+          '<div class="session-info">' +
+          '<div class="badge">SESI AKTIF</div>' +
+          '<h2 class="session-prog-name">' + esc(ses.programName) + '</h2>' +
+          '<p id="timerStatusText" class="session-timer-status">' + (tm.isRunning ? 'Istirahat berjalan...' : 'Siap • Otomatis saat set dicentang') + '</p>' +
+          '</div>' +
+          '<div id="timerActionWrap" style="flex-shrink:0;">' +
+          (tm.isRunning
             ? '<button class="btn btn-secondary btn-sm" type="button" data-action="stop-rest">Lewati</button>'
-            : '<button class="btn btn-secondary btn-sm" type="button" data-action="start-rest">Mulai Timer</button>') +
-          '</div></div>';
+            : '<button class="btn btn-secondary btn-sm" type="button" data-action="start-rest">Mulai</button>') +
+          '</div>' +
+          '</div>';
 
         ses.entries.forEach(function (entry, eIdx) {
           var ex = getExerciseById(entry.exerciseId);
@@ -1822,14 +2023,18 @@
             '<button class="icon-btn" type="button" data-action="open-ex-guide" data-id="' + esc(entry.exerciseId) + '" title="Panduan Gerakan">?</button>' +
             '</div>' +
             '<div class="set-table">' +
-            '<div class="set-row head"><span>Set</span><span>Beban (kg)</span><span>Rep</span><span>Selesai</span></div>';
+            '<div class="set-row head"><span>Set</span><span>Beban</span><span>Rep</span><span>OK</span></div>';
 
           entry.sets.forEach(function (st, sIdx) {
+            var wVal = normalizeAllowedWeight(st.weight);
             html +=
               '<div class="set-row' + (st.done ? ' done-row' : '') + '">' +
               '<span class="set-num">' + (sIdx + 1) + '</span>' +
-              '<input class="set-input" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" value="' + esc(st.weight) + '" data-input="set-weight" data-eidx="' + eIdx + '" data-sidx="' + sIdx + '" />' +
-              '<input class="set-input" type="number" inputmode="numeric" min="0" placeholder="rep" value="' + esc(st.reps) + '" data-input="set-reps" data-eidx="' + eIdx + '" data-sidx="' + sIdx + '" />' +
+              '<div class="weight-toggle" role="group" aria-label="Pilih beban set ' + (sIdx + 1) + '">' +
+              '<button class="weight-opt' + (wVal === 5 ? ' active' : '') + '" type="button" data-action="set-weight-choice" data-eidx="' + eIdx + '" data-sidx="' + sIdx + '" data-weight="5">5 kg</button>' +
+              '<button class="weight-opt' + (wVal === 10 ? ' active' : '') + '" type="button" data-action="set-weight-choice" data-eidx="' + eIdx + '" data-sidx="' + sIdx + '" data-weight="10">10 kg</button>' +
+              '</div>' +
+              '<input class="set-input" type="number" inputmode="numeric" min="1" placeholder="12" value="' + esc(st.reps) + '" data-input="set-reps" data-eidx="' + eIdx + '" data-sidx="' + sIdx + '" />' +
               '<button class="set-check' + (st.done ? ' done' : '') + '" type="button" data-action="toggle-set" data-eidx="' + eIdx + '" data-sidx="' + sIdx + '">' + (st.done ? '✓' : '○') + '</button>' +
               '</div>';
           });
@@ -1850,18 +2055,44 @@
         container.innerHTML = html;
       }
 
+      function updateTimerUI() {
+        var progressEl = document.getElementById('timerRingProgress');
+        var numEl = document.getElementById('timerRingNum');
+        var statusEl = document.getElementById('timerStatusText');
+        var actWrap = document.getElementById('timerActionWrap');
+        if (!progressEl || !numEl) return;
+
+        var tm = getTimerVisualMetrics();
+        progressEl.setAttribute('stroke-dashoffset', tm.offset);
+        progressEl.classList.toggle('ending', tm.ending);
+        numEl.textContent = tm.shown;
+        numEl.classList.toggle('ending', tm.ending);
+
+        if (statusEl) {
+          statusEl.textContent = tm.isRunning ? 'Istirahat berjalan...' : 'Siap • Otomatis saat set dicentang';
+        }
+        if (actWrap) {
+          actWrap.innerHTML = tm.isRunning
+            ? '<button class="btn btn-secondary btn-sm" type="button" data-action="stop-rest">Lewati</button>'
+            : '<button class="btn btn-secondary btn-sm" type="button" data-action="start-rest">Mulai</button>';
+        }
+      }
+
       function startRestTimer(seconds) {
         stopRestTimer();
-        ui.restRemaining = Number(seconds) || state.restDefault;
-        updateTimerPill();
+        var sec = Number(seconds) || state.restDefault;
+        ui.restTotal = sec;
+        ui.restRemaining = sec;
+        updateTimerUI();
         ui.restInterval = setInterval(function () {
           ui.restRemaining--;
           if (ui.restRemaining <= 0) {
             stopRestTimer();
             playBeep();
-            showToast('Waktu istirahat selesai! Lanjut set berikutnya.');
+            showToast('Waktu istirahat selesai! Lanjut set berikutnya, Pak Ruby!');
+          } else {
+            updateTimerUI();
           }
-          updateTimerPill();
         }, 1000);
       }
 
@@ -1869,15 +2100,8 @@
         if (ui.restInterval) clearInterval(ui.restInterval);
         ui.restInterval = null;
         ui.restRemaining = 0;
-        updateTimerPill();
-      }
-
-      function updateTimerPill() {
-        var pill = document.getElementById('restTimerPill');
-        if (!pill) return;
-        pill.textContent = ui.restRemaining > 0
-          ? '⏱ Istirahat: ' + ui.restRemaining + ' dtk'
-          : '⏱ Timer Siap (' + state.restDefault + ' dtk)';
+        ui.restTotal = state.restDefault;
+        updateTimerUI();
       }
 
       function finishSession() {
@@ -1889,27 +2113,24 @@
 
         ses.entries.forEach(function (en) {
           var doneSets = en.sets.filter(function (s) { return s.done && Number(s.reps) > 0; });
-          if (doneSets.length === 0) {
-            doneSets = en.sets.filter(function (s) { return Number(s.weight) > 0 && Number(s.reps) > 0; });
-          }
           if (doneSets.length > 0) {
             doneSets.forEach(function (s) {
-              var w = Number(s.weight) || 0;
-              var r = Number(s.reps) || 0;
+              var w = normalizeAllowedWeight(s.weight);
+              var r = Number(s.reps) || 12;
               totalVolume += w * r;
               totalSets += 1;
             });
             completedEntries.push({
               exerciseId: en.exerciseId,
               sets: doneSets.map(function (s) {
-                return { weight: Number(s.weight) || 0, reps: Number(s.reps) || 0 };
+                return { weight: normalizeAllowedWeight(s.weight), reps: Number(s.reps) || 12 };
               })
             });
           }
         });
 
         if (completedEntries.length === 0) {
-          showToast('Centang atau isi minimal 1 set sebelum menyimpan.');
+          showToast('Centang (✓) minimal 1 set yang selesai sebelum menyimpan.');
           return;
         }
 
@@ -1928,7 +2149,7 @@
         stopRestTimer();
         renderLatihanTab();
         renderProgresTab();
-        showToast('Sesi latihan tersimpan! Total volume: ' + Math.round(totalVolume) + ' kg.');
+        showToast('Mantap, Pak Ruby! Sesi tersimpan (Volume: ' + Math.round(totalVolume) + ' kg).');
       }
 
       // ==========================================================
@@ -2085,12 +2306,12 @@
           });
         });
 
-        var chartHtml = buildLineChartSVG(points, ui.progMetric === 'maxWeight' ? 'kg' : 'kg vol');
+        var chartHtml = buildLineChartSVG(points);
 
         var html =
           '<div class="section-head">' +
           '<div><h2 class="section-title">Progres Latihan</h2>' +
-          '<p class="section-sub">Pantau kenaikan beban &amp; total volume latihan Anda.</p></div>' +
+          '<p class="section-sub">Pantau kenaikan beban (5 kg / 10 kg) &amp; total volume latihan.</p></div>' +
           '<button class="btn btn-secondary btn-sm" type="button" data-action="seed-sample">Isi Data Contoh</button>' +
           '</div>' +
           '<div class="stats-grid">' +
@@ -2135,7 +2356,7 @@
         container.innerHTML = html;
       }
 
-      function buildLineChartSVG(points, unit) {
+      function buildLineChartSVG(points) {
         if (!points || points.length === 0) {
           return '<div class="empty-box">Belum ada catatan untuk gerakan ini.</div>';
         }
@@ -2436,6 +2657,13 @@
         }
         if (action === 'close-modal') { closeModal(); return; }
 
+        if (action === 'next-quote') {
+          ui.quoteIndex = (ui.quoteIndex + 1) % MOTIVATION_QUOTES.length;
+          var qEl = document.getElementById('motivationQuoteText');
+          if (qEl) qEl.textContent = '"' + MOTIVATION_QUOTES[ui.quoteIndex] + '"';
+          return;
+        }
+
         if (action === 'toggle-theme') {
           state.theme = state.theme === 'dark' ? 'light' : 'dark';
           applyTheme();
@@ -2494,14 +2722,38 @@
           return;
         }
 
+        if (action === 'set-weight-choice') {
+          if (!ui.activeSession) return;
+          var wEIdx = Number(target.getAttribute('data-eidx'));
+          var wSIdx = Number(target.getAttribute('data-sidx'));
+          var chosenW = normalizeAllowedWeight(target.getAttribute('data-weight'));
+          ui.activeSession.entries[wEIdx].sets[wSIdx].weight = chosenW;
+
+          // Update tombol aktif langsung tanpa re-render penuh (anti lompat scroll)
+          var grp = target.parentElement;
+          if (grp) {
+            var siblings = grp.querySelectorAll('.weight-opt');
+            for (var b = 0; b < siblings.length; b++) {
+              siblings[b].classList.toggle('active', Number(siblings[b].getAttribute('data-weight')) === chosenW);
+            }
+          }
+          return;
+        }
+
         if (action === 'toggle-set') {
           var eIdx = Number(target.getAttribute('data-eidx'));
           var sIdx = Number(target.getAttribute('data-sidx'));
           if (!ui.activeSession) return;
           var setObj = ui.activeSession.entries[eIdx].sets[sIdx];
           setObj.done = !setObj.done;
+
+          // Update status baris langsung tanpa re-render penuh
+          target.classList.toggle('done', setObj.done);
+          target.textContent = setObj.done ? '✓' : '○';
+          var rowEl = target.closest('.set-row');
+          if (rowEl) rowEl.classList.toggle('done-row', setObj.done);
+
           if (setObj.done) startRestTimer(state.restDefault);
-          renderLatihanTab();
           return;
         }
 
@@ -2509,14 +2761,14 @@
           var idx = Number(target.getAttribute('data-eidx'));
           if (!ui.activeSession) return;
           var sets = ui.activeSession.entries[idx].sets;
-          var prev = sets[sets.length - 1] || { weight: '', reps: '10' };
-          sets.push({ weight: prev.weight, reps: prev.reps, done: false });
+          var prev = sets[sets.length - 1] || { weight: 5, reps: 12 };
+          sets.push({ weight: normalizeAllowedWeight(prev.weight), reps: 12, done: false });
           renderLatihanTab();
           return;
         }
 
-        if (action === 'start-rest') { startRestTimer(state.restDefault); renderLatihanTab(); return; }
-        if (action === 'stop-rest') { stopRestTimer(); renderLatihanTab(); return; }
+        if (action === 'start-rest') { startRestTimer(state.restDefault); return; }
+        if (action === 'stop-rest') { stopRestTimer(); return; }
         if (action === 'finish-session') { finishSession(); return; }
         if (action === 'cancel-session') {
           if (confirm('Batalkan sesi latihan aktif?')) {
@@ -2541,25 +2793,31 @@
 
         if (action === 'seed-sample') {
           var base = Date.now() - 21 * 86400000;
-          var weights = [10, 12, 12.5, 14, 15];
-          weights.forEach(function (w, idx) {
+          var samplePlan = [
+            { w: 5, r: 12 },
+            { w: 5, r: 12 },
+            { w: 10, r: 10 },
+            { w: 10, r: 12 },
+            { w: 10, r: 12 }
+          ];
+          samplePlan.forEach(function (sp, idx) {
             state.history.push({
               id: 'sample-' + Date.now() + '-' + idx,
               date: new Date(base + idx * 4 * 86400000).toISOString(),
               programName: 'Full Body (Tanpa Bangku) - Contoh',
-              durationMin: 35 + idx * 2,
+              durationMin: 30 + idx * 2,
               totalSets: 9,
-              totalVolume: Math.round(w * 10 * 3 + (w + 2) * 12 * 3 + w * 10 * 3),
+              totalVolume: Math.round(sp.w * sp.r * 3 + 10 * 12 * 3 + sp.w * sp.r * 3),
               entries: [
-                { exerciseId: 'ex-bench', sets: [{ weight: w, reps: 10 }, { weight: w, reps: 10 }, { weight: w, reps: 10 }] },
-                { exerciseId: 'ex-goblet', sets: [{ weight: w + 2, reps: 12 }, { weight: w + 2, reps: 12 }, { weight: w + 2, reps: 12 }] },
-                { exerciseId: 'ex-row-one', sets: [{ weight: w, reps: 10 }, { weight: w, reps: 10 }, { weight: w, reps: 10 }] }
+                { exerciseId: 'ex-bench', sets: [{ weight: sp.w, reps: sp.r }, { weight: sp.w, reps: sp.r }, { weight: sp.w, reps: sp.r }] },
+                { exerciseId: 'ex-goblet', sets: [{ weight: 10, reps: 12 }, { weight: 10, reps: 12 }, { weight: 10, reps: 12 }] },
+                { exerciseId: 'ex-row-one', sets: [{ weight: sp.w, reps: sp.r }, { weight: sp.w, reps: sp.r }, { weight: sp.w, reps: sp.r }] }
               ]
             });
           });
           saveState();
           renderProgresTab();
-          showToast('5 sesi contoh ditambahkan untuk pratinjau grafik.');
+          showToast('5 sesi contoh (5 kg & 10 kg) ditambahkan.');
           return;
         }
 
@@ -2664,12 +2922,11 @@
         var el = e.target;
         var kind = el.getAttribute('data-input');
 
-        if (kind === 'set-weight' || kind === 'set-reps') {
+        if (kind === 'set-reps') {
           if (!ui.activeSession) return;
           var eIdx = Number(el.getAttribute('data-eidx'));
           var sIdx = Number(el.getAttribute('data-sidx'));
-          if (kind === 'set-weight') ui.activeSession.entries[eIdx].sets[sIdx].weight = el.value;
-          if (kind === 'set-reps') ui.activeSession.entries[eIdx].sets[sIdx].reps = el.value;
+          ui.activeSession.entries[eIdx].sets[sIdx].reps = el.value;
           return;
         }
 
@@ -2714,6 +2971,10 @@
 
         if (kind === 'rest-default') {
           state.restDefault = Number(el.value) || 60;
+          if (ui.restRemaining <= 0) {
+            ui.restTotal = state.restDefault;
+            updateTimerUI();
+          }
           saveState();
           showToast('Timer default diatur ke ' + state.restDefault + ' detik.');
           return;
@@ -2777,7 +3038,7 @@
           }
           var exList = [];
           for (var i = 0; i < checked.length; i++) {
-            exList.push({ exerciseId: checked[i].value, sets: 3, reps: '10-12' });
+            exList.push({ exerciseId: checked[i].value, sets: 3, reps: '12' });
           }
           state.programs.push({
             id: 'prog-custom-' + Date.now(),

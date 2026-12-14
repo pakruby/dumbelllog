@@ -1,6 +1,6 @@
 // Service Worker untuk DumbbellLog (100% Offline PWA)
-// Versi v2: Gerakan tanpa bangku + proteksi anti-select text / Touch to Search
-const CACHE_NAME = 'dumbbelllog-cache-v2';
+// Versi v3: Pilihan beban 5kg/10kg, default 12 rep, timer lingkaran, sapaan & motivasi
+const CACHE_NAME = 'dumbbelllog-cache-v3';
 
 const PRECACHE_ASSETS = [
   './',
