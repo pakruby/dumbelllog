@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="DumbbellLog - Panduan visual anatomis, majalah fitness PDF, dan pelacak progres latihan dumbbell 100% offline.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>DumbbellLog — Panduan &amp; Pelacak Latihan Dumbbell</title>
+  <style>
+    /* ========================================================================
+       1. DESIGN TOKENS (SLATE DARK DEFAULT + LIGHT MODE, 100% OFFLINE)
+       ======================================================================== */
+    :root {
+      --bg-app: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-subtle: #273549;
+      --bg-input: #0f172a;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #334155;
+
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-text: #34d399;
+
+      --muscle-primary: #f43f5e;
+      --muscle-secondary: #f59e0b;
+
+      --svg-bg: #0b1220;
+      --svg-body: #cbd5e1;
+      --svg-body-dark: #64748b;
+      --svg-body-stroke: #1e293b;
+      --svg-shorts: #334155;
+      --svg-shoe: #1e293b;
+      --svg-bench: #475569;
+      --svg-bench-pad: #334155;
+      --svg-floor: #1e293b;
+      --svg-arrow: #34d399;
+
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.18);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.18);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --header-h: 58px;
+      --nav-h: 66px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-input: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.13);
+      --accent-text: #047857;
+
+      --muscle-primary: #e11d48;
+      --muscle-secondary: #f59e0b;
+
+      --svg-bg: #f1f5f9;
+      --svg-body: #64748b;
+      --svg-body-dark: #334155;
+      --svg-body-stroke: #1e293b;
+      --svg-shorts: #1e293b;
+      --svg-shoe: #0f172a;
+      --svg-bench: #94a3b8;
+      --svg-bench-pad: #475569;
+      --svg-floor: #cbd5e1;
+      --svg-arrow: #10b981;
+
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --info: #2563eb;
+      --info-soft: rgba(37, 99, 235, 0.12);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    /* ========================================================================
+       2. RESET & MOBILE-FIRST LAYOUT (320px -> 960px, ZERO OVERFLOW)
+       ======================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.45;
+      font-size: 15px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button, a, input, select, textarea, label {
+      touch-action: manipulation;
+    }
+
+    input, select, textarea {
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    .card, .grid-cards, .grid-cards > *, .stats-grid, .stats-grid > *,
+    .mag-card, .mag-card > *, .exercise-card, .exercise-card > * {
+      min-width: 0;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--header-h);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active { transform: scale(0.93); }
+
+    .app-main {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      flex: 1;
+      padding: 14px 12px calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ========================================================================
+       3. NAVIGATION (BOTTOM MOBILE + TOP DESKTOP >= 768px)
+       ======================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 35;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 44px;
+      position: relative;
+    }
+
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 34px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent);
+    }
+
+    .desk-nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .desk-nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .app-header { padding: 0 20px; }
+      .app-main { padding: 20px 20px 48px; }
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none; }
+    }
+
+    /* ========================================================================
+       4. SHARED COMPONENTS
+       ======================================================================== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 10px;
+    }
+    .section-header:first-child { margin-top: 2px; }
+    .section-title { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .grid-cards .card { margin-bottom: 0; }
+    @media (min-width: 768px) {
+      .grid-cards { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-value { font-size: 19px; font-weight: 800; color: var(--text-primary); line-height: 1.25; }
+    .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+    .badge-muted { background-color: var(--bg-subtle); color: var(--text-secondary); }
+    .badge-folder { background-color: var(--info-soft); color: var(--info); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 44px;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background-color: var(--accent); color: #ffffff; }
+    .btn-secondary { background-color: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-color); }
+    .btn-danger { background-color: var(--danger); color: #ffffff; }
+    .btn-danger-soft { background-color: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; min-height: 44px; }
+    .btn-block { width: 100%; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
+
+    .chip-scroll {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-chip.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .mini-icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mini-icon-btn.info-btn { color: var(--accent-text); background: var(--accent-soft); border-color: transparent; font-weight: 800; font-size: 15px; }
+    .mini-icon-btn.del-btn { color: var(--danger); }
+
+    /* ========================================================================
+       5. TAB LATIHAN & ACTIVE SESSION
+       ======================================================================== */
+    .program-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .program-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .program-title { font-size: 16px; font-weight: 800; }
+    .program-desc { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+    .program-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .program-tag { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: var(--bg-subtle); color: var(--text-secondary); }
+
+    .active-banner {
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      color: #ffffff;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+    }
+    .active-banner-title { font-size: 16px; font-weight: 800; }
+    .active-banner-meta { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; }
+    .active-banner-meta strong { color: #34d399; font-variant-numeric: tabular-nums; }
+
+    .ex-session-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .ex-session-name { font-size: 15px; font-weight: 800; }
+    .ex-prev-record { font-size: 12px; color: var(--accent-text); font-weight: 700; margin-top: 2px; }
+
+    .set-grid-head, .set-grid-row {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) 44px 34px;
+      gap: 6px;
+      align-items: center;
+    }
+    .set-grid-head { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; text-align: center; margin-bottom: 6px; }
+    .set-grid-row { margin-bottom: 6px; padding: 4px 0; border-radius: 10px; }
+    .set-grid-row.completed { background: var(--accent-soft); padding: 4px; }
+
+    .set-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+    .set-grid-row.completed .set-num { background: var(--accent); color: #ffffff; }
+
+    .set-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 6px 4px;
+      text-align: center;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .set-input:focus { outline: none; border-color: var(--accent); }
+
+    .check-set-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .check-set-btn.checked { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .remove-set-btn {
+      width: 34px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    /* ========================================================================
+       6. REST TIMER BAR
+       ======================================================================== */
+    .rest-timer-bar {
+      position: fixed;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100% - 20px), 520px);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-lg);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 768px) { .rest-timer-bar { bottom: 18px; } }
+    .rest-timer-bar.visible { display: flex; }
+    .rest-timer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .rest-countdown { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+    .rest-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rest-chip {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ========================================================================
+       7. GERAKAN & ANATOMICAL SVG
+       ======================================================================== */
+    .exercise-card { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 12px; }
+    .exercise-card:hover { border-color: var(--accent); }
+    .ex-thumb {
+      width: 82px;
+      height: 62px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--svg-bg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ex-thumb svg { width: 100%; height: 100%; display: block; }
+    .ex-card-info { flex: 1; min-width: 0; }
+    .ex-card-title { font-size: 14.5px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+    .ex-card-sub { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .illust-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .illust-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-secondary); }
+    .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+    .illust-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 520px) { .illust-grid { grid-template-columns: 1fr 1fr; } }
+    .illust-panel { background: var(--svg-bg); border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; }
+    .illust-panel-label { font-size: 12px; font-weight: 700; text-align: center; padding: 6px; background: var(--bg-subtle); color: var(--text-secondary); border-bottom: 1px solid var(--border-color); }
+    .illust-panel svg { width: 100%; max-height: 175px; display: block; margin: 0 auto; }
+
+    .illust-anim-box { background: var(--svg-bg); border: 1.5px solid var(--accent); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 12px; }
+    .illust-anim-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--accent-soft); color: var(--accent-text); font-size: 12.5px; font-weight: 800; }
+    .illust-anim-stage svg { width: 100%; max-height: 210px; display: block; margin: 0 auto; }
+
+    /* ========================================================================
+       8. PROGRES, MAJALAH PDF, MODAL & TOAST
+       ======================================================================== */
+    .metric-toggle { display: flex; background: var(--bg-subtle); border-radius: 10px; padding: 4px; margin-top: 10px; gap: 4px; }
+    .metric-toggle button { flex: 1; min-height: 44px; border: none; background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 700; font-family: inherit; border-radius: 8px; cursor: pointer; }
+    .metric-toggle button.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+    .chart-svg { width: 100%; height: auto; display: block; margin-top: 10px; }
+    .history-detail { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-color); font-size: 13px; }
+
+    .mag-header-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .mag-stats-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; color: var(--text-secondary); background: var(--bg-subtle); padding: 9px 12px; border-radius: var(--radius-sm); margin-bottom: 10px; }
+    .mag-card { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-surface); }
+    .mag-cover { width: 48px; height: 60px; flex-shrink: 0; border-radius: 10px; background: var(--accent-soft); border: 1px solid rgba(16, 185, 129, 0.3); display: flex; align-items: center; justify-content: center; color: var(--accent-text); font-size: 11px; font-weight: 800; }
+    .mag-title { font-size: 14.5px; font-weight: 800; margin-bottom: 4px; word-break: break-word; }
+    .mag-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+    .mag-meta { font-size: 12px; color: var(--text-secondary); word-break: break-word; }
+    .mag-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+    .pdf-frame-wrap { width: 100%; height: 52dvh; min-height: 240px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-subtle); overflow: hidden; margin-bottom: 10px; }
+    .pdf-frame { width: 100%; height: 100%; border: none; display: block; }
+    .bookmark-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 8px 10px; margin-bottom: 10px; }
+    .code-block { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.45; overflow-x: auto; white-space: pre; color: var(--text-primary); margin: 8px 0; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); z-index: 60; display: none; align-items: center; justify-content: center; padding: 12px; }
+    .modal-overlay.open { display: flex; }
+    .modal-sheet { width: min(94vw, 680px); max-height: 90dvh; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); }
+    .modal-header { position: sticky; top: 0; z-index: 2; background: var(--bg-surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border-color); }
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+
+    .guide-list { padding-left: 18px; margin: 6px 0 12px; font-size: 14px; }
+    .guide-list li { margin-bottom: 6px; }
+    .guide-box { background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 10px; font-size: 13px; }
+    .guide-box-warn { background: var(--warning-soft); }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+    .setting-row:last-child { border-bottom: none; }
+
+    .switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--border-color); border-radius: var(--radius-full); transition: 0.2s; }
+    .slider::before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: #ffffff; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider { background-color: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(22px); }
+
+    .checkbox-list { max-height: 220px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 6px; background: var(--bg-input); }
+    .checkbox-item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .checkbox-item input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+    .empty-state { text-align: center; padding: 24px 12px; color: var(--text-secondary); font-size: 14px; }
+
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    [data-theme="light"] .toast { background: #0f172a; color: #ffffff; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><rect x="5" y="7" width="3" height="10" rx="1"/><rect x="16" y="7" width="3" height="10" rx="1"/><line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+          </div>
+          <span>DumbbellLog</span>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Navigasi Desktop">
+          <button class="desk-nav-btn active" data-action="switch-tab" data-tab="latihan">Latihan</button>
+          <button class="desk-nav-btn" data-action="switch-tab" data-tab="gerakan">Gerakan</button>
+          <button class="desk-nav-btn" data-action="switch-tab" data-tab="progres">Progres</button>
+          <button class="desk-nav-btn" data-action="switch-tab" data-tab="data">Data</button>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" data-action="toggle-rest-bar" title="Timer Istirahat" aria-label="Timer Istirahat">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/>
+            </svg>
+          </button>
+          <button class="icon-btn" data-action="toggle-theme" title="Ganti Tema Gelap/Terang" aria-label="Ganti Tema">
+            <svg id="icon-theme" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main" id="app-main">
+      <section id="tab-latihan" class="tab-panel active"></section>
+      <section id="tab-gerakan" class="tab-panel"></section>
+      <section id="tab-progres" class="tab-panel"></section>
+      <section id="tab-data" class="tab-panel"></section>
+    </main>
+
+    <!-- FLOATING REST TIMER -->
+    <div class="rest-timer-bar" id="rest-timer-bar" role="region" aria-label="Timer Istirahat">
+      <div class="rest-timer-top">
+        <div>
+          <div style="font-size:11px; color:var(--text-secondary); font-weight:800;">TIMER ISTIRAHAT</div>
+          <div class="rest-countdown" id="rest-countdown">01:00</div>
+        </div>
+        <div class="rest-controls">
+          <button class="rest-chip" data-action="rest-adjust" data-delta="-15">-15d</button>
+          <button class="rest-chip" data-action="rest-adjust" data-delta="15">+15d</button>
+          <button class="rest-chip" data-action="rest-reset">Reset</button>
+          <button class="rest-chip" data-action="rest-skip" style="color:var(--danger);">Lewati</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION (MOBILE) -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button class="nav-btn active" data-action="switch-tab" data-tab="latihan">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>
+        </svg>
+        <span>Latihan</span>
+      </button>
+      <button class="nav-btn" data-action="switch-tab" data-tab="gerakan">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        </svg>
+        <span>Gerakan</span>
+      </button>
+      <button class="nav-btn" data-action="switch-tab" data-tab="progres">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+        </svg>
+        <span>Progres</span>
+      </button>
+      <button class="nav-btn" data-action="switch-tab" data-tab="data">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>
+        </svg>
+        <span>Data</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL OVERLAY -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="modal-sheet"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input type="file" id="file-import-json" accept=".json,application/json" style="display:none;">
+  <input type="file" id="file-import-pdf" accept="application/pdf,.pdf" style="display:none;">
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. BULLETPROOF STORAGE WRAPPER (dumbbelllog_state_v3 + MEMORY FALLBACK)
+         ====================================================================== */
+      const STATE_KEY = 'dumbbelllog_state_v3';
+      const memFallback = {};
+      const Storage = {
+        get(key, def) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw !== null ? JSON.parse(raw) : def;
+          } catch (e) {
+            return key in memFallback ? memFallback[key] : def;
+          }
+        },
+        set(key, val) {
+          memFallback[key] = val;
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
+        },
+        remove(key) {
+          delete memFallback[key];
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {}
+        }
+      };
+
+      /* ======================================================================
+         2. COMPACT PARAMETRIC ANATOMICAL SVG RENDERER
+         ====================================================================== */
+      let svgUid = 0;
+
+      function svgDefs(u) {
+        return `<defs>
+          <linearGradient id="b-${u}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--svg-body)"/><stop offset="100%" stop-color="var(--svg-body-dark)"/>
+          </linearGradient>
+          <linearGradient id="s-${u}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--svg-shorts)"/><stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <radialGradient id="mp-${u}" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.95"/><stop offset="60%" stop-color="#f43f5e" stop-opacity="0.88"/><stop offset="100%" stop-color="#be123c" stop-opacity="0.72"/>
+          </radialGradient>
+          <radialGradient id="ms-${u}" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.9"/><stop offset="65%" stop-color="#f59e0b" stop-opacity="0.82"/><stop offset="100%" stop-color="#b45309" stop-opacity="0.65"/>
+          </radialGradient>
+          <linearGradient id="db-${u}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <filter id="gl-${u}" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>`;
+      }
+
+      function limb(x1, y1, x2, y2, r1, r2, fill) {
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        const bg = Math.max(r1, r2) * 1.14;
+        return `<path d="M ${(x1+nx*r1).toFixed(1)} ${(y1+ny*r1).toFixed(1)} Q ${(mx+nx*bg).toFixed(1)} ${(my+ny*bg).toFixed(1)} ${(x2+nx*r2).toFixed(1)} ${(y2+ny*r2).toFixed(1)} A ${r2} ${r2} 0 0 1 ${(x2-nx*r2).toFixed(1)} ${(y2-ny*r2).toFixed(1)} Q ${(mx-nx*bg).toFixed(1)} ${(my-ny*bg).toFixed(1)} ${(x1-nx*r1).toFixed(1)} ${(y1-ny*r1).toFixed(1)} A ${r1} ${r1} 0 0 1 ${(x1+nx*r1).toFixed(1)} ${(y1+ny*r1).toFixed(1)} Z" fill="${fill}" stroke="var(--svg-body-stroke)" stroke-width="0.9"/>`;
+      }
+
+      function head(cx, cy, f, u, neck) {
+        return (neck ? limb(cx, cy + 4, neck[0], neck[1], 3.8, 4.8, `url(#b-${u})`) : '') +
+          `<g transform="translate(${cx},${cy}) scale(${f},1)"><path d="M -6.5 -2 C -7 -9,6 -10,7.5 -2 C 8.2 2,6.8 6.5,3.5 7.8 C 0 9,-5.5 7,-6.5 2 Z" fill="url(#b-${u})" stroke="var(--svg-body-stroke)" stroke-width="0.9"/></g>`;
+      }
+
+      function shoe(x, y, f) {
+        return `<g transform="translate(${x},${y}) scale(${f},1)"><path d="M -5 -3 L 3 -3 C 7 -3,10 0,11 2.5 L -5.5 2.5 C -6.5 2.5,-6.5 -2,-5 -3 Z" fill="var(--svg-shoe)" stroke="var(--svg-body-stroke)" stroke-width="0.8"/><line x1="-5.5" y1="2.2" x2="10.8" y2="2.2" stroke="#10b981" stroke-width="1.4" stroke-linecap="round"/></g>`;
+      }
+
+      function musc(cx, cy, rx, ry, rot, type, u) {
+        const fill = type === 'p' ? `url(#mp-${u})` : `url(#ms-${u})`;
+        const flt = type === 'p' ? `filter="url(#gl-${u})"` : '';
+        return `<g transform="translate(${cx},${cy}) rotate(${rot})" ${flt}><ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${type === 'p' ? '#fda4af' : '#fde68a'}" stroke-width="0.7" opacity="0.95"/></g>`;
+      }
+
+      function db(cx, cy, ang, sc, u) {
+        return `<g transform="translate(${cx},${cy}) rotate(${ang}) scale(${sc})"><rect x="-9" y="-1.8" width="18" height="3.6" rx="1.4" fill="#94a3b8" stroke="#1e293b" stroke-width="0.6"/><rect x="-12.5" y="-6.2" width="5.2" height="12.4" rx="2" fill="url(#db-${u})" stroke="#10b981" stroke-width="1"/><rect x="7.3" y="-6.2" width="5.2" height="12.4" rx="2" fill="url(#db-${u})" stroke="#10b981" stroke-width="1"/></g>`;
+      }
+
+      function floor(cx = 90, rx = 50) {
+        return `<rect x="0" y="0" width="180" height="134" fill="var(--svg-bg)"/><ellipse cx="${cx}" cy="124" rx="${rx}" ry="4.5" fill="#000" opacity="0.22"/><line x1="10" y1="125" x2="170" y2="125" stroke="var(--svg-floor)" stroke-width="1.8" stroke-linecap="round"/>`;
+      }
+
+      function flatBench(x = 28, y = 90, w = 108) {
+        return `<g><rect x="${x+12}" y="${y+8}" width="5" height="${124-(y+8)}" rx="1.5" fill="var(--svg-bench)"/><rect x="${x+w-18}" y="${y+8}" width="5" height="${124-(y+8)}" rx="1.5" fill="var(--svg-bench)"/><rect x="${x}" y="${y}" width="${w}" height="10" rx="4.5" fill="var(--svg-bench-pad)" stroke="var(--svg-body-stroke)" stroke-width="0.9"/></g>`;
+      }
+
+      function inclineBench() {
+        return `<g><line x1="48" y1="90" x2="42" y2="123" stroke="var(--svg-bench)" stroke-width="4.5" stroke-linecap="round"/><line x1="108" y1="100" x2="112" y2="123" stroke="var(--svg-bench)" stroke-width="4.5" stroke-linecap="round"/><path d="M 38 56 L 86 95 L 80 102 L 32 63 Z" fill="var(--svg-bench-pad)" stroke="var(--svg-body-stroke)" stroke-width="0.9"/><rect x="82" y="94" width="34" height="9" rx="4" fill="var(--svg-bench-pad)" stroke="var(--svg-body-stroke)" stroke-width="0.9"/></g>`;
+      }
+
+      function arr(d, x, y, a) {
+        return `<path d="${d}" fill="none" stroke="var(--svg-arrow)" stroke-width="2" stroke-dasharray="3.5,2.5" stroke-linecap="round"/><polygon points="0,-3.8 7,0 0,3.8" fill="var(--svg-arrow)" transform="translate(${x},${y}) rotate(${a})"/>`;
+      }
+
+      const TEMPLATE_MAP = {
+        Dada: 'bench-press', Punggung: 'bent-over-row', Bahu: 'overhead-press',
+        Lengan: 'bicep-curl', Kaki: 'goblet-squat', Core: 'russian-twist'
+      };
+
+      function renderExerciseSVG(visualKey, phase = 'end') {
+        try {
+          const u = ++svgUid;
+          const key = TEMPLATE_MAP[visualKey] || visualKey;
+          const st = phase === 'start';
+          const B = `url(#b-${u})`, S = `url(#s-${u})`;
+          let c = svgDefs(u) + floor();
+
+          if (key === 'bench-press' || key === 'floor-press') {
+            const isFloor = key === 'floor-press';
+            const by = isFloor ? 114 : 86;
+            c += isFloor ? `<rect x="20" y="119" width="140" height="5" rx="2.5" fill="var(--svg-bench-pad)" stroke="#10b981" stroke-width="0.7"/>` : flatBench(28, 90, 108);
+            c += isFloor
+              ? limb(110, by, 130, 96, 6.5, 5.2, S) + limb(130, 96, 142, 121, 4.8, 3.4, B) + shoe(144, 122, 1)
+              : limb(112, 86, 134, 92, 6.5, 5.2, S) + limb(134, 92, 138, 121, 4.8, 3.4, B) + shoe(140, 122, 1);
+            c += limb(56, by - 2, 112, by, 9.5, 7.2, B) + limb(96, by - 1, 114, by, 7.6, 6.8, S) + head(41, by - 5, 1, u, [55, by - 2]);
+            c += musc(68, by - 6, 10.5, 5.2, -5, 'p', u);
+            if (st) {
+              c += limb(64, by - 3, 66, by - 16, 5, 4.2, B) + musc(65, by - 10, 4.5, 3.2, 80, 's', u) + db(66, by - 21, 0, 1.02, u) + arr(`M 86 ${by-19} L 86 ${by-50}`, 86, by - 53, -90);
+            } else {
+              c += limb(64, by - 3, 66, by - 28, 5, 4.2, B) + limb(66, by - 28, 67, by - 50, 4.2, 3.2, B) + musc(65, by - 18, 4.8, 3, 85, 's', u) + db(67, by - 54, 0, 1.02, u) + arr(`M 86 ${by-50} L 86 ${by-20}`, 86, by - 17, 90);
+            }
+          } else if (key === 'incline-press') {
+            c += inclineBench() + limb(94, 92, 122, 95, 6.5, 5.2, S) + limb(122, 95, 126, 121, 4.8, 3.4, B) + shoe(128, 122, 1);
+            c += limb(56, 62, 94, 92, 9.5, 7.5, B) + limb(82, 84, 96, 93, 7.5, 6.8, S) + head(44, 50, 1, u, [56, 62]);
+            c += musc(66, 67, 9.5, 5.2, 36, 'p', u) + musc(59, 63, 4.5, 4, 20, 's', u);
+            if (st) c += limb(61, 65, 74, 70, 4.8, 4, B) + limb(74, 70, 74, 52, 4, 3.2, B) + db(74, 48, 0, 1, u) + arr('M 92 50 L 92 22', 92, 19, -90);
+            else c += limb(61, 65, 72, 42, 4.8, 4, B) + limb(72, 42, 74, 22, 4, 3.2, B) + db(74, 18, 0, 1, u) + arr('M 92 22 L 92 48', 92, 51, 90);
+          } else if (key === 'bent-over-row' || key === 'rear-delt-fly') {
+            const isRear = key === 'rear-delt-fly';
+            c += limb(64, 74, 76, 98, 6.8, 5.2, S) + limb(76, 98, 68, 121, 4.8, 3.4, B) + shoe(71, 122, 1);
+            c += limb(64, 74, 106, 48, 8.2, 9.5, B) + head(118, 39, 1, u, [106, 48]);
+            c += isRear ? musc(100, 50, 6, 5, -25, 'p', u) + musc(86, 58, 9, 4.5, -28, 's', u) : musc(84, 56, 12, 5.5, -34, 'p', u);
+            if (st) {
+              c += limb(100, 52, 102, 76, 4.8, 4, B) + limb(102, 76, 103, 98, 4, 3.2, B) + (!isRear ? musc(101, 64, 3.5, 5.5, 0, 's', u) : '') + db(103, 102, 0, 0.96, u);
+              c += isRear ? arr('M 116 96 Q 134 74 120 42', 118, 39, -125) : arr('M 118 96 L 104 66', 102, 63, -115);
+            } else if (isRear) {
+              c += limb(100, 52, 92, 32, 4.6, 3.8, B) + limb(92, 32, 82, 17, 3.8, 3, B) + db(80, 14, -35, 0.9, u);
+            } else {
+              c += limb(100, 52, 80, 50, 4.8, 4, B) + limb(80, 50, 84, 72, 4, 3.2, B) + musc(90, 51, 5, 3.2, 8, 's', u) + db(84, 76, 0, 0.96, u);
+            }
+          } else if (key === 'overhead-press' || key === 'lateral-raise') {
+            const isLat = key === 'lateral-raise';
+            c += limb(83, 86, 81, 104, 5.8, 4.6, S) + limb(81, 104, 80, 121, 4.4, 3.2, B) + limb(97, 86, 99, 104, 5.8, 4.6, S) + limb(99, 104, 100, 121, 4.4, 3.2, B);
+            c += shoe(79, 122, -1) + shoe(101, 122, 1) + limb(90, 50, 90, 86, 12, 8.5, B) + limb(90, 78, 90, 90, 9, 9.2, S) + head(90, 36, 1, u, [90, 48]);
+            c += musc(76, 52, 5.6, 5, -15, 'p', u) + musc(104, 52, 5.6, 5, 15, 'p', u) + (isLat ? musc(90, 47, 7, 3, 0, 's', u) : '');
+            if (isLat) {
+              if (st) c += limb(76, 53, 71, 72, 4.5, 3.8, B) + limb(71, 72, 70, 90, 3.8, 3, B) + limb(104, 53, 109, 72, 4.5, 3.8, B) + limb(109, 72, 110, 90, 3.8, 3, B) + db(69, 94, 90, 0.85, u) + db(111, 94, 90, 0.85, u) + arr('M 56 88 Q 38 72 40 52', 40, 49, -82) + arr('M 124 88 Q 142 72 140 52', 140, 49, -98);
+              else c += limb(76, 53, 56, 52, 4.5, 3.8, B) + limb(56, 52, 38, 53, 3.8, 3, B) + limb(104, 53, 124, 52, 4.5, 3.8, B) + limb(124, 52, 142, 53, 3.8, 3, B) + db(33, 53, 0, 0.85, u) + db(147, 53, 0, 0.85, u);
+            } else {
+              if (st) c += limb(76, 53, 58, 58, 4.6, 3.8, B) + limb(58, 58, 57, 40, 3.8, 3, B) + limb(104, 53, 122, 58, 4.6, 3.8, B) + limb(122, 58, 123, 40, 3.8, 3, B) + musc(66, 56, 4.5, 3, -15, 's', u) + musc(114, 56, 4.5, 3, 15, 's', u) + db(57, 36, 0, 0.92, u) + db(123, 36, 0, 0.92, u) + arr('M 42 40 L 42 16', 42, 13, -90) + arr('M 138 40 L 138 16', 138, 13, -90);
+              else c += limb(76, 53, 72, 34, 4.6, 3.8, B) + limb(72, 34, 73, 18, 3.8, 3, B) + limb(104, 53, 108, 34, 4.6, 3.8, B) + limb(108, 34, 107, 18, 3.8, 3, B) + musc(73, 42, 3.2, 5.2, 10, 's', u) + musc(107, 42, 3.2, 5.2, -10, 's', u) + db(73, 14, 0, 0.92, u) + db(107, 14, 0, 0.92, u);
+            }
+          } else if (key === 'bicep-curl' || key === 'hammer-curl') {
+            const isHam = key === 'hammer-curl';
+            c += limb(80, 84, 80, 104, 6.4, 5, S) + limb(80, 104, 79, 121, 4.6, 3.4, B) + shoe(82, 122, 1) + limb(80, 48, 80, 84, 9.2, 7.6, B) + limb(80, 76, 80, 88, 7.8, 7.6, S) + head(83, 34, 1, u, [80, 47]);
+            if (st) c += limb(82, 51, 83, 72, 5, 4.2, B) + limb(83, 72, 85, 92, 4, 3.2, B) + musc(85, 62, 4.2, 6.8, 0, 'p', u) + musc(85, 81, 3.3, 5.5, 0, isHam ? 'p' : 's', u) + db(86, 96, isHam ? 90 : 0, 0.96, u) + arr('M 100 90 Q 118 74 110 52', 109, 49, -110);
+            else c += limb(82, 51, 83, 72, 5, 4.2, B) + limb(83, 72, 103, 56, 4.2, 3.2, B) + musc(86, 62, 5, 6.8, -5, 'p', u) + musc(94, 64, 5.4, 3.2, -38, isHam ? 'p' : 's', u) + db(106, 52, isHam ? 90 : 0, 0.96, u);
+          } else if (key === 'overhead-tricep') {
+            c += limb(88, 84, 88, 104, 6.4, 5, S) + limb(88, 104, 87, 121, 4.6, 3.4, B) + shoe(90, 122, 1) + limb(88, 50, 88, 84, 9.2, 7.6, B) + limb(88, 76, 88, 88, 7.8, 7.6, S) + head(92, 36, 1, u, [88, 49]) + musc(87, 50, 4.5, 4, 0, 's', u);
+            if (st) c += limb(87, 50, 84, 26, 4.8, 4, B) + limb(84, 26, 68, 42, 4, 3.2, B) + musc(83, 37, 3.8, 7.2, -10, 'p', u) + db(64, 46, 90, 0.95, u) + arr('M 58 32 Q 66 12 84 12', 87, 12, 0);
+            else c += limb(87, 50, 87, 31, 4.8, 4, B) + limb(87, 31, 87, 15, 4, 3.2, B) + musc(84, 39, 4, 7.5, 0, 'p', u) + db(87, 11, 0, 0.95, u);
+          } else if (key === 'goblet-squat') {
+            if (st) {
+              c += limb(86, 82, 86, 104, 6.6, 5.2, S) + limb(86, 104, 85, 121, 4.8, 3.4, B) + shoe(88, 122, 1) + limb(86, 46, 86, 82, 9.2, 7.8, B) + limb(86, 74, 86, 86, 8, 7.8, S) + head(88, 32, 1, u, [86, 45]) + limb(88, 50, 98, 61, 4.6, 3.8, B) + db(105, 61, 90, 0.95, u) + musc(88, 94, 5, 8.5, 0, 'p', u) + musc(82, 84, 4.8, 5.5, 0, 's', u) + arr('M 62 56 L 62 94', 62, 97, 90);
+            } else {
+              c += limb(70, 92, 102, 92, 7.2, 5.6, S) + limb(102, 92, 96, 121, 5, 3.5, B) + shoe(99, 122, 1) + limb(70, 92, 84, 56, 8.5, 9.2, B) + head(89, 42, 1, u, [84, 55]) + limb(85, 60, 102, 68, 4.6, 3.8, B) + db(108, 69, 90, 0.95, u) + musc(88, 89, 11, 5, 0, 'p', u) + musc(70, 93, 6.5, 6, -15, 's', u) + arr('M 52 92 L 52 58', 52, 55, -90);
+            }
+          } else if (key === 'rdl') {
+            if (st) {
+              c += limb(84, 82, 84, 104, 6.6, 5.2, S) + limb(84, 104, 83, 121, 4.8, 3.4, B) + shoe(86, 122, 1) + limb(84, 46, 84, 82, 9.2, 7.8, B) + limb(84, 74, 84, 86, 8, 7.8, S) + head(87, 32, 1, u, [84, 45]) + limb(86, 50, 92, 84, 4.5, 3.4, B) + db(94, 88, 0, 0.95, u) + musc(80, 95, 4.5, 9, 0, 'p', u) + musc(79, 82, 5, 5.5, 0, 's', u) + arr('M 110 64 Q 114 88 106 104', 105, 107, 112);
+            } else {
+              c += limb(64, 74, 78, 98, 7, 5.4, S) + limb(78, 98, 74, 121, 4.8, 3.4, B) + shoe(77, 122, 1) + limb(64, 74, 112, 58, 8.2, 9.4, B) + head(125, 54, 1, u, [112, 58]) + limb(104, 62, 98, 99, 4.6, 3.4, B) + db(98, 104, 0, 0.95, u) + musc(68, 89, 5.2, 10.5, -28, 'p', u) + musc(63, 74, 6.8, 5.8, -15, 'p', u) + musc(82, 66, 8, 4, -18, 's', u);
+            }
+          } else if (key === 'lunges' || key === 'bulgarian-split-squat') {
+            const isBulg = key === 'bulgarian-split-squat';
+            if (isBulg) c += flatBench(18, 94, 34);
+            if (st) {
+              c += limb(86, 82, 86, 104, 6.6, 5.2, S) + limb(86, 104, 85, 121, 4.8, 3.4, B) + shoe(88, 122, 1);
+              if (isBulg) c += limb(82, 84, 58, 94, 6, 4.8, S) + limb(58, 94, 40, 92, 4.4, 3.2, B);
+              c += limb(86, 46, 86, 82, 9.2, 7.8, B) + limb(86, 74, 86, 86, 8, 7.8, S) + head(89, 32, 1, u, [86, 45]) + limb(86, 50, 86, 86, 4.5, 3.4, B) + db(86, 90, 0, 0.92, u) + musc(88, 94, 5, 8.5, 0, 'p', u) + arr(isBulg ? 'M 108 58 L 108 92' : 'M 104 112 L 134 112', isBulg ? 108 : 137, isBulg ? 95 : 112, isBulg ? 90 : 0);
+            } else {
+              c += limb(78, 84, 62, isBulg ? 100 : 112, 6.4, 5, S) + limb(62, isBulg ? 100 : 112, 38, isBulg ? 93 : 119, 4.6, 3.4, B);
+              c += limb(80, 84, 116, 87, 7, 5.4, S) + limb(116, 87, 116, 121, 4.8, 3.5, B) + shoe(119, 122, 1);
+              c += limb(80, 48, 80, 84, 9.2, 7.8, B) + head(83, 34, 1, u, [80, 47]) + limb(80, 52, 80, 88, 4.5, 3.4, B) + db(80, 92, 0, 0.92, u) + musc(98, 84, 11, 5, 4, 'p', u) + musc(76, 85, 6, 5.5, 0, 's', u);
+            }
+          } else {
+            // russian-twist & fallback
+            c += `<rect x="26" y="119" width="128" height="5" rx="2.5" fill="var(--svg-bench-pad)" stroke="#10b981" stroke-width="0.7"/>`;
+            c += limb(86, 110, 114, 92, 6.6, 5.2, S) + limb(114, 92, 134, 112, 4.8, 3.4, B) + shoe(137, 113, 1);
+            c += limb(86, 110, 64, 72, 8.2, 9.2, B) + head(56, 58, 1, u, [64, 71]) + musc(77, 92, 8.5, 5.5, 55, 'p', u) + musc(96, 102, 6, 4, -30, 's', u);
+            if (st) c += limb(68, 78, 92, 92, 4.5, 3.4, B) + db(96, 95, 45, 0.9, u) + arr('M 104 86 Q 94 62 72 68', 69, 69, 165);
+            else c += limb(68, 78, 52, 93, 4.5, 3.4, B) + db(47, 96, -45, 0.9, u) + arr('M 52 82 Q 74 60 96 74', 99, 76, 25);
+          }
+
+          return `<svg viewBox="0 0 180 134" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${c}</svg>`;
+        } catch (err) {
+          return `<svg viewBox="0 0 180 134" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="134" fill="var(--svg-bg)"/></svg>`;
+        }
+      }
+
+      /* ======================================================================
+         3. DEFAULT DATA (15 GERAKAN & 3 PROGRAM BAWAAN)
+         ====================================================================== */
+      const DEFAULT_EXERCISES = [
+        {
+          id: 'goblet-squat', visualKey: 'goblet-squat', name: 'Goblet Squat', muscle: 'Kaki', secondary: 'Glutes, Core', level: 'Pemula',
+          steps: ['Pegang satu dumbbell vertikal di depan dada, kaki sedikit lebih lebar dari bahu.', 'Turunkan pinggul hingga paha sejajar lantai dengan dada tetap tegak.', 'Dorong tubuh kembali berdiri melalui tumit.'],
+          breathing: 'Tarik napas saat turun, buang napas saat mendorong naik.',
+          avoid: 'Jangan biarkan lutut menekuk ke dalam atau tumit terangkat.'
+        },
+        {
+          id: 'bench-press', visualKey: 'bench-press', name: 'Dumbbell Bench Press', muscle: 'Dada', secondary: 'Bahu Depan, Trisep', level: 'Pemula',
+          steps: ['Berbaring di flat bench dengan dumbbell sejajar dada, siku membentuk sudut 45°.', 'Dorong kedua dumbbell lurus ke atas hingga lengan hampir lurus.', 'Turunkan perlahan terkontrol kembali ke samping dada.'],
+          breathing: 'Tarik napas saat turun, buang napas kuat saat mendorong ke atas.',
+          avoid: 'Jangan membuka siku 90° sejajar bahu.'
+        },
+        {
+          id: 'incline-press', visualKey: 'incline-press', name: 'Incline Dumbbell Press', muscle: 'Dada', secondary: 'Bahu Depan, Trisep', level: 'Menengah',
+          steps: ['Berbaring di bangku miring 30–45° dengan kaki menapak kuat di lantai.', 'Dorong kedua dumbbell ke atas sejajar dada atas.', 'Turunkan perlahan hingga dumbbell sejajar dada atas.'],
+          breathing: 'Tarik napas saat turun, buang napas saat mendorong ke atas.',
+          avoid: 'Jangan mengatur kemiringan bangku terlalu tegak (>45°).'
+        },
+        {
+          id: 'bent-over-row', visualKey: 'bent-over-row', name: 'Bent-Over Dumbbell Row', muscle: 'Punggung', secondary: 'Bisep, Bahu Belakang', level: 'Menengah',
+          steps: ['Condongkan badan hip-hinge 45° dengan punggung lurus dan lutut sedikit ditekuk.', 'Tarik kedua dumbbell ke arah pinggang sambil merapatkan tulang belikat.', 'Turunkan perlahan hingga lengan lurus.'],
+          breathing: 'Buang napas saat menarik, tarik napas saat menurunkan.',
+          avoid: 'Jangan membungkukkan punggung bawah atau mengayunkan torso.'
+        },
+        {
+          id: 'overhead-press', visualKey: 'overhead-press', name: 'Dumbbell Overhead Press', muscle: 'Bahu', secondary: 'Trisep, Core', level: 'Pemula',
+          steps: ['Berdiri atau duduk tegak, pegang dumbbell di samping bahu, telapak menghadap depan.', 'Kencangkan perut lalu dorong dumbbell lurus ke atas kepala.', 'Turunkan perlahan kembali sejajar bahu.'],
+          breathing: 'Buang napas saat mendorong ke atas, tarik napas saat menurunkan.',
+          avoid: 'Jangan melengkungkan punggung bawah ke belakang.'
+        },
+        {
+          id: 'rdl', visualKey: 'rdl', name: 'Romanian Deadlift', muscle: 'Kaki', secondary: 'Glutes, Punggung Bawah', level: 'Menengah',
+          steps: ['Berdiri kaki selebar pinggul, dumbbell di depan paha, lutut sedikit ditekuk.', 'Dorong pinggul ke belakang sambil menurunkan dumbbell menyusuri kaki.', 'Berdiri tegak kembali dengan mendorong pinggul ke depan saat tarikan hamstring terasa.'],
+          breathing: 'Tarik napas saat pinggul mundur, buang napas saat berdiri tegak.',
+          avoid: 'Jangan membungkukkan punggung.'
+        },
+        {
+          id: 'lunges', visualKey: 'lunges', name: 'Dumbbell Lunges', muscle: 'Kaki', secondary: 'Glutes, Hamstring', level: 'Pemula',
+          steps: ['Berdiri tegak memegang dumbbell di sisi tubuh.', 'Langkahkan satu kaki ke depan dan turunkan lutut belakang mendekati lantai (90°).', 'Dorong melalui tumit kaki depan untuk kembali berdiri.'],
+          breathing: 'Tarik napas saat turun, buang napas saat mendorong naik.',
+          avoid: 'Jangan membungkukkan badan terlalu jauh ke depan.'
+        },
+        {
+          id: 'bicep-curl', visualKey: 'bicep-curl', name: 'Bicep Curl', muscle: 'Lengan', secondary: 'Lengan Bawah', level: 'Pemula',
+          steps: ['Berdiri tegak memegang dumbbell di samping tubuh, telapak menghadap depan.', 'Kunci siku di sisi rusuk, tekuk siku mengangkat dumbbell ke arah bahu.', 'Turunkan perlahan hingga lengan hampir lurus.'],
+          breathing: 'Buang napas saat mengangkat, tarik napas saat menurunkan.',
+          avoid: 'Jangan mengayunkan siku ke depan.'
+        },
+        {
+          id: 'overhead-tricep', visualKey: 'overhead-tricep', name: 'Overhead Tricep Extension', muscle: 'Lengan', secondary: 'Bahu Stabilisator', level: 'Pemula',
+          steps: ['Pegang satu dumbbell dengan kedua tangan lurus di atas kepala.', 'Tekuk siku menurunkan dumbbell ke belakang kepala, jaga siku dekat telinga.', 'Luruskan kembali siku ke atas sambil meremas trisep.'],
+          breathing: 'Tarik napas saat turun, buang napas saat meluruskan ke atas.',
+          avoid: 'Jangan biarkan siku melebar terlalu jauh ke samping.'
+        },
+        {
+          id: 'lateral-raise', visualKey: 'lateral-raise', name: 'Lateral Raise', muscle: 'Bahu', secondary: 'Traps Atas', level: 'Pemula',
+          steps: ['Berdiri tegak dengan dumbbell di samping paha, siku sedikit ditekuk.', 'Angkat kedua lengan ke samping hingga sejajar bahu.', 'Turunkan perlahan terkontrol.'],
+          breathing: 'Buang napas saat mengangkat, tarik napas saat turun.',
+          avoid: 'Jangan mengangkat bahu ke arah telinga.'
+        },
+        {
+          id: 'rear-delt-fly', visualKey: 'rear-delt-fly', name: 'Rear Delt Fly', muscle: 'Bahu', secondary: 'Punggung Atas', level: 'Menengah',
+          steps: ['Condongkan badan ke depan dengan punggung rata dan dumbbell menggantung di bawah dada.', 'Buka kedua lengan lebar ke samping-belakang dengan siku sedikit ditekuk.', 'Turunkan perlahan kembali ke posisi awal.'],
+          breathing: 'Buang napas saat membuka lengan ke belakang, tarik napas saat turun.',
+          avoid: 'Jangan menggunakan momentum ayunan tubuh.'
+        },
+        {
+          id: 'floor-press', visualKey: 'floor-press', name: 'Dumbbell Floor Press', muscle: 'Dada', secondary: 'Trisep, Bahu Depan', level: 'Pemula',
+          steps: ['Berbaring terlentang di matras dengan lutut ditekuk dan telapak kaki menapak.', 'Dorong kedua dumbbell lurus ke atas dari posisi siku menyentuh lantai.', 'Turunkan perlahan hingga lengan atas kembali menyentuh matras sejenak.'],
+          breathing: 'Tarik napas saat turun, buang napas saat mendorong ke atas.',
+          avoid: 'Jangan memantulkan siku ke lantai.'
+        },
+        {
+          id: 'hammer-curl', visualKey: 'hammer-curl', name: 'Hammer Curl', muscle: 'Lengan', secondary: 'Brachialis, Forearms', level: 'Pemula',
+          steps: ['Pegang dumbbell dengan grip netral (telapak saling berhadapan).', 'Angkat dumbbell secara vertikal ke arah bahu dengan siku tetap diam.', 'Turunkan perlahan kembali ke posisi awal.'],
+          breathing: 'Buang napas saat mengangkat, tarik napas saat menurunkan.',
+          avoid: 'Jangan mengayunkan badan untuk mengambil momentum.'
+        },
+        {
+          id: 'bulgarian-split-squat', visualKey: 'bulgarian-split-squat', name: 'Bulgarian Split Squat', muscle: 'Kaki', secondary: 'Glutes, Keseimbangan', level: 'Menengah',
+          steps: ['Letakkan punggung kaki belakang di atas bangku, kaki depan melangkah ke depan.', 'Turunkan pinggul lurus ke bawah hingga paha depan sejajar lantai.', 'Dorong melalui tumit kaki depan kembali berdiri tegak.'],
+          breathing: 'Tarik napas saat turun, buang napas saat mendorong naik.',
+          avoid: 'Jangan membiarkan lutut depan goyah ke dalam.'
+        },
+        {
+          id: 'russian-twist', visualKey: 'russian-twist', name: 'Russian Twist', muscle: 'Core', secondary: 'Obliques, Hip Flexor', level: 'Pemula',
+          steps: ['Duduk V-sit di matras dengan lutut ditekuk, condongkan punggung 45° ke belakang.', 'Pegang satu dumbbell di depan dada, putar torso ke kanan dan kiri terkontrol.', 'Jaga perut tetap kencang sepanjang gerakan.'],
+          breathing: 'Buang napas setiap memutar torso ke samping.',
+          avoid: 'Jangan hanya menggerakkan tangan tanpa memutar bahu.'
+        }
+      ];
+
+      const DEFAULT_PROGRAMS = [
+        {
+          id: 'prog-fullbody',
+          name: 'Full Body Dumbbell',
+          focus: ['Kaki', 'Dada', 'Punggung', 'Bahu', 'Core'],
+          desc: 'Latihan menyeluruh seluruh tubuh, ideal 3x seminggu.',
+          exerciseIds: ['goblet-squat', 'bench-press', 'bent-over-row', 'overhead-press', 'rdl', 'russian-twist'],
+          isDefault: true
+        },
+        {
+          id: 'prog-upper',
+          name: 'Upper Body Push & Pull',
+          focus: ['Dada', 'Punggung', 'Bahu', 'Lengan'],
+          desc: 'Fokus kekuatan tubuh bagian atas (dorong & tarik).',
+          exerciseIds: ['incline-press', 'bent-over-row', 'overhead-press', 'lateral-raise', 'bicep-curl', 'overhead-tricep'],
+          isDefault: true
+        },
+        {
+          id: 'prog-lower',
+          name: 'Lower Body & Core',
+          focus: ['Kaki', 'Glutes', 'Core'],
+          desc: 'Membangun kekuatan kaki, bokong, dan otot inti.',
+          exerciseIds: ['goblet-squat', 'rdl', 'lunges', 'bulgarian-split-squat', 'russian-twist'],
+          isDefault: true
+        }
+      ];
+
+      /* ======================================================================
+         4. STATE MANAGEMENT (STRICT VALIDATION & PERSISTENCE)
+         ====================================================================== */
+      const state = {
+        activeTab: 'latihan',
+        theme: 'dark',
+        settings: { defaultRest: 60, soundEnabled: true },
+        exercises: [],
+        programs: [],
+        history: [],
+        activeSession: null,
+        pdfBookmarks: {},
+        // UI state
+        selectedMuscle: 'Semua',
+        searchQuery: '',
+        chartExerciseId: 'goblet-squat',
+        chartMetric: 'maxWeight',
+        expandedHistoryId: null,
+        restRemaining: 0,
+        restInterval: null,
+        sessionTimerInterval: null,
+        animInterval: null,
+        folderMagazines: [],
+        localMagazines: [],
+        magSearch: '',
+        magCategory: 'Semua',
+        activePdfBlobUrl: null
+      };
+
+      function saveState() {
+        Storage.set(STATE_KEY, {
+          theme: state.theme,
+          settings: state.settings,
+          exercises: state.exercises,
+          programs: state.programs,
+          history: state.history,
+          activeSession: state.activeSession,
+          pdfBookmarks: state.pdfBookmarks
+        });
+      }
+
+      function initState() {
+        const saved = Storage.get(STATE_KEY, null);
+        const validObj = saved && typeof saved === 'object';
+
+        state.theme = (validObj && (saved.theme === 'light' || saved.theme === 'dark')) ? saved.theme : 'dark';
+        state.settings = Object.assign({ defaultRest: 60, soundEnabled: true }, validObj && saved.settings ? saved.settings : {});
+        state.exercises = (validObj && Array.isArray(saved.exercises) && saved.exercises.length > 0)
+          ? saved.exercises
+          : JSON.parse(JSON.stringify(DEFAULT_EXERCISES));
+        state.programs = (validObj && Array.isArray(saved.programs) && saved.programs.length > 0)
+          ? saved.programs
+          : JSON.parse(JSON.stringify(DEFAULT_PROGRAMS));
+        state.history = (validObj && Array.isArray(saved.history)) ? saved.history : [];
+        state.activeSession = (validObj && saved.activeSession && Array.isArray(saved.activeSession.exercises)) ? saved.activeSession : null;
+        state.pdfBookmarks = (validObj && saved.pdfBookmarks && typeof saved.pdfBookmarks === 'object') ? saved.pdfBookmarks : {};
+
+        if (!getExerciseById(state.chartExerciseId) && state.exercises.length > 0) {
+          state.chartExerciseId = state.exercises[0].id;
+        }
+        applyTheme(state.theme, false);
+        saveState();
+        if (state.activeSession) startSessionClock();
+      }
+
+      function applyTheme(theme, persist = true) {
+        state.theme = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        if (persist) saveState();
+        const meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0f172a' : '#f8fafc');
+        const icon = document.getElementById('icon-theme');
+        if (icon) {
+          icon.innerHTML = state.theme === 'dark'
+            ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+            : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        }
+      }
+
+      /* ======================================================================
+         5. UTILITIES & WEB AUDIO API BEEP
+         ====================================================================== */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function getExerciseById(id) { return state.exercises.find(e => e.id === id); }
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+      function formatDate(iso) {
+        const d = new Date(iso);
+        return isNaN(d.getTime()) ? '-' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+      function formatBytes(bytes) {
+        const n = Number(bytes) || 0;
+        if (n < 1024) return `${n} B`;
+        if (n < 1048576) return `${(n / 1024).toFixed(1)} KB`;
+        return `${(n / 1048576).toFixed(2)} MB`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      function playGentleBeep() {
+        if (!state.settings.soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx(), now = ctx.currentTime;
+          [0, 0.22].forEach(off => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now + off);
+            g.gain.setValueAtTime(0.001, now + off);
+            g.gain.exponentialRampToValueAtTime(0.18, now + off + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.18);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now + off); osc.stop(now + off + 0.19);
+          });
+        } catch (e) {}
+      }
+
+      function getLastRecord(exId) {
+        for (const sess of state.history) {
+          const found = (sess.exercises || []).find(e => e.exerciseId === exId);
+          if (found && found.sets && found.sets.length > 0) {
+            const best = found.sets.reduce((a, b) => (Number(b.weight) || 0) >= (Number(a.weight) || 0) ? b : a, found.sets[0]);
+            if (Number(best.weight) > 0 || Number(best.reps) > 0) {
+              return { weight: Number(best.weight) || 0, reps: Number(best.reps) || 0 };
+            }
+          }
+        }
+        return null;
+      }
+
+      function calcSessionVolume(sess) {
+        let v = 0;
+        (sess.exercises || []).forEach(ex => (ex.sets || []).forEach(s => {
+          if (s.done !== false) v += (Number(s.weight) || 0) * (Number(s.reps) || 0);
+        }));
+        return Math.round(v);
+      }
+
+      /* ======================================================================
+         6. REST TIMER & SESSION CLOCK
+         ====================================================================== */
+      function startRestTimer(seconds) {
+        state.restRemaining = Number(seconds) || state.settings.defaultRest || 60;
+        document.getElementById('rest-timer-bar').classList.add('visible');
+        updateRestDisplay();
+        clearInterval(state.restInterval);
+        state.restInterval = setInterval(() => {
+          state.restRemaining--;
+          if (state.restRemaining <= 0) {
+            clearInterval(state.restInterval);
+            state.restRemaining = 0;
+            updateRestDisplay();
+            playGentleBeep();
+            showToast('Waktu istirahat selesai! Lanjut set berikutnya.');
+            setTimeout(() => {
+              if (state.restRemaining === 0) document.getElementById('rest-timer-bar').classList.remove('visible');
+            }, 2200);
+          } else {
+            updateRestDisplay();
+          }
+        }, 1000);
+      }
+
+      function updateRestDisplay() {
+        const el = document.getElementById('rest-countdown');
+        if (el) el.textContent = formatDuration(state.restRemaining);
+      }
+
+      function stopRestTimer() {
+        clearInterval(state.restInterval);
+        state.restRemaining = 0;
+        document.getElementById('rest-timer-bar').classList.remove('visible');
+      }
+
+      function startSessionClock() {
+        clearInterval(state.sessionTimerInterval);
+        state.sessionTimerInterval = setInterval(() => {
+          const el = document.getElementById('active-session-clock');
+          if (el && state.activeSession) {
+            el.textContent = formatDuration((Date.now() - state.activeSession.startedAt) / 1000);
+          }
+        }, 1000);
+      }
+
+      /* ======================================================================
+         7. MODAL SYSTEM
+         ====================================================================== */
+      function openModal(title, bodyHtml, extraBadge = '') {
+        clearInterval(state.animInterval);
+        document.getElementById('modal-sheet').innerHTML = `
+          <div class="modal-header">
+            <div style="min-width:0;"><div class="modal-title">${esc(title)}</div>${extraBadge}</div>
+            <button class="icon-btn" data-action="close-modal" aria-label="Tutup">&times;</button>
+          </div>
+          <div class="modal-body">${bodyHtml}</div>
+        `;
+        document.getElementById('modal-overlay').classList.add('open');
+      }
+
+      function closeModal() {
+        clearInterval(state.animInterval);
+        if (state.activePdfBlobUrl) {
+          URL.revokeObjectURL(state.activePdfBlobUrl);
+          state.activePdfBlobUrl = null;
+        }
+        document.getElementById('modal-overlay').classList.remove('open');
+      }
+
+      function openConfirmModal(title, message, confirmLabel, onConfirm, isDanger = true) {
+        openModal(title, `
+          <p style="font-size:14px; color:var(--text-secondary); margin-bottom:18px;">${esc(message)}</p>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary btn-block" data-action="close-modal">Batal</button>
+            <button class="btn ${isDanger ? 'btn-danger' : 'btn-primary'} btn-block" id="btn-confirm-ok">${esc(confirmLabel)}</button>
+          </div>
+        `);
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => { closeModal(); onConfirm(); });
+      }
+
+      /* ======================================================================
+         8. TAB 1: LATIHAN (3 PROGRAM BAWAAN & SESI AKTIF)
+         ====================================================================== */
+      function renderLatihanTab() {
+        const container = document.getElementById('tab-latihan');
+        if (!container) return;
+        if (state.activeSession) {
+          renderActiveSession(container);
+          return;
+        }
+
+        const progCards = state.programs.map(p => {
+          const exIds = Array.isArray(p.exerciseIds) ? p.exerciseIds : [];
+          const focusBadges = (Array.isArray(p.focus) ? p.focus : []).map(f => `<span class="badge">${esc(f)}</span>`).join('');
+          const exTags = exIds.map(id => {
+            const ex = getExerciseById(id);
+            return ex ? `<span class="program-tag">${esc(ex.name)}</span>` : '';
+          }).join('');
+
+          return `
+            <div class="card program-card">
+              <div>
+                <div class="program-header">
+                  <div>
+                    <div class="program-title">${esc(p.name)}</div>
+                    <div class="program-desc">${esc(p.desc || '')}</div>
+                  </div>
+                  ${!p.isDefault ? `<button class="mini-icon-btn del-btn" data-action="delete-program" data-id="${esc(p.id)}" aria-label="Hapus Program">&times;</button>` : ''}
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
+                  <span class="badge badge-muted">${exIds.length} Gerakan</span>
+                  ${focusBadges}
+                </div>
+                <div class="program-tags">${exTags}</div>
+              </div>
+              <button class="btn btn-primary btn-block" data-action="start-program" data-id="${esc(p.id)}">Mulai Latihan</button>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="section-header">
+            <div class="section-title">Daftar Program Latihan</div>
+            <button class="btn btn-secondary btn-sm" data-action="open-new-program">+ Buat Program Kustom</button>
+          </div>
+          <div class="grid-cards">${progCards}</div>
+        `;
+      }
+
+      function renderActiveSession(container) {
+        const sess = state.activeSession;
+        const elapsed = Math.floor((Date.now() - sess.startedAt) / 1000);
+
+        const exBlocks = sess.exercises.map((item, exIdx) => {
+          const ex = getExerciseById(item.exerciseId);
+          const exName = ex ? ex.name : item.name || 'Gerakan';
+          const last = getLastRecord(item.exerciseId);
+          const lastText = last ? `Terakhir: ${last.weight} kg × ${last.reps} rep` : 'Belum ada catatan sebelumnya';
+
+          const rows = item.sets.map((s, setIdx) => `
+            <div class="set-grid-row ${s.done ? 'completed' : ''}">
+              <div class="set-num">${setIdx + 1}</div>
+              <input type="number" inputmode="decimal" step="0.5" min="0" class="set-input" data-action="edit-set" data-ex="${exIdx}" data-set="${setIdx}" data-field="weight" value="${esc(s.weight)}" placeholder="kg" aria-label="Beban kg">
+              <input type="number" inputmode="numeric" min="0" class="set-input" data-action="edit-set" data-ex="${exIdx}" data-set="${setIdx}" data-field="reps" value="${esc(s.reps)}" placeholder="rep" aria-label="Repetisi">
+              <button class="check-set-btn ${s.done ? 'checked' : ''}" data-action="toggle-set" data-ex="${exIdx}" data-set="${setIdx}" aria-label="Centang Set">✓</button>
+              <button class="remove-set-btn" data-action="remove-set" data-ex="${exIdx}" data-set="${setIdx}" aria-label="Hapus Set">&times;</button>
+            </div>
+          `).join('');
+
+          return `
+            <div class="card">
+              <div class="ex-session-head">
+                <div>
+                  <div class="ex-session-name">${esc(exName)}</div>
+                  <div class="ex-prev-record">${esc(lastText)}</div>
+                </div>
+                <button class="mini-icon-btn info-btn" data-action="open-guide" data-id="${esc(item.exerciseId)}" title="Panduan Gerakan">?</button>
+              </div>
+              <div class="set-grid-head"><div>Set</div><div>Beban (kg)</div><div>Rep</div><div>Cek</div><div></div></div>
+              ${rows}
+              <button class="btn btn-secondary btn-sm btn-block" style="margin-top:8px;" data-action="add-set" data-ex="${exIdx}">+ Tambah Set</button>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="active-banner">
+            <div>
+              <div class="active-banner-title">${esc(sess.programName)}</div>
+              <div class="active-banner-meta">Durasi: <strong id="active-session-clock">${formatDuration(elapsed)}</strong></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-danger-soft btn-sm" data-action="cancel-session">Batal</button>
+              <button class="btn btn-primary btn-sm" data-action="finish-session">Selesai &amp; Simpan Sesi</button>
+            </div>
+          </div>
+          ${exBlocks}
+        `;
+      }
+
+      function startProgram(progId) {
+        const prog = state.programs.find(p => p.id === progId);
+        if (!prog) return;
+        const exercises = (prog.exerciseIds || []).map(exId => {
+          const ex = getExerciseById(exId);
+          const last = getLastRecord(exId);
+          const defW = last ? last.weight : '';
+          const defR = last ? last.reps : 10;
+          return {
+            exerciseId: exId,
+            name: ex ? ex.name : exId,
+            sets: [
+              { weight: defW, reps: defR, done: false },
+              { weight: defW, reps: defR, done: false },
+              { weight: defW, reps: defR, done: false }
+            ]
+          };
+        });
+        state.activeSession = { id: 'sess-' + Date.now(), programId: prog.id, programName: prog.name, startedAt: Date.now(), exercises };
+        saveState();
+        startSessionClock();
+        renderLatihanTab();
+        showToast(`Sesi "${prog.name}" dimulai!`);
+      }
+
+      function openNewProgramModal() {
+        const checks = state.exercises.map(ex => `
+          <label class="checkbox-item">
+            <input type="checkbox" name="prog-ex" value="${esc(ex.id)}">
+            <span><strong>${esc(ex.name)}</strong> <span style="font-size:12px; color:var(--text-secondary);">(${esc(ex.muscle)})</span></span>
+          </label>
+        `).join('');
+
+        openModal('Buat Program Kustom', `
+          <div class="form-group"><label class="form-label">Nama Program</label><input type="text" class="input" id="new-prog-name" placeholder="Contoh: Push Day Pagi"></div>
+          <div class="form-group"><label class="form-label">Deskripsi Singkat</label><input type="text" class="input" id="new-prog-desc" placeholder="Contoh: Fokus dada, bahu, dan trisep"></div>
+          <div class="form-group"><label class="form-label">Pilih Gerakan</label><div class="checkbox-list">${checks}</div></div>
+          <button class="btn btn-primary btn-block" id="btn-save-new-program">Simpan Program</button>
+        `);
+
+        document.getElementById('btn-save-new-program').addEventListener('click', () => {
+          const name = document.getElementById('new-prog-name').value.trim();
+          const desc = document.getElementById('new-prog-desc').value.trim();
+          const selected = Array.from(document.querySelectorAll('input[name="prog-ex"]:checked')).map(i => i.value);
+          if (!name) return showToast('Nama program wajib diisi.');
+          if (selected.length === 0) return showToast('Pilih minimal 1 gerakan.');
+          const focus = [...new Set(selected.map(id => (getExerciseById(id) || {}).muscle).filter(Boolean))];
+          state.programs.push({ id: 'prog-' + Date.now(), name, focus, desc: desc || `${selected.length} gerakan pilihan.`, exerciseIds: selected, isDefault: false });
+          saveState();
+          closeModal();
+          renderLatihanTab();
+          showToast('Program kustom berhasil dibuat!');
+        });
+      }
+
+      /* ======================================================================
+         9. TAB 2: GERAKAN (15 GERAKAN ANATOMIS + MODAL PANDUAN & ANIMASI)
+         ====================================================================== */
+      function renderGerakanTab() {
+        const container = document.getElementById('tab-gerakan');
+        if (!container) return;
+        const muscles = ['Semua', 'Dada', 'Punggung', 'Bahu', 'Lengan', 'Kaki', 'Core'];
+        const q = state.searchQuery.toLowerCase();
+
+        const filtered = state.exercises.filter(ex => {
+          const matchM = state.selectedMuscle === 'Semua' || ex.muscle === state.selectedMuscle;
+          const matchQ = !q || ex.name.toLowerCase().includes(q) || (ex.secondary || '').toLowerCase().includes(q);
+          return matchM && matchQ;
+        });
+
+        const chips = muscles.map(m => `<button class="filter-chip ${state.selectedMuscle === m ? 'active' : ''}" data-action="filter-muscle" data-muscle="${m}">${m}</button>`).join('');
+
+        const cards = filtered.length > 0
+          ? filtered.map(ex => `
+              <div class="card exercise-card" data-action="open-guide" data-id="${esc(ex.id)}">
+                <div class="ex-thumb">${renderExerciseSVG(ex.visualKey || ex.id, 'end')}</div>
+                <div class="ex-card-info">
+                  <div class="ex-card-title">${esc(ex.name)}</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:4px;">
+                    <span class="badge">${esc(ex.muscle)}</span>
+                    <span class="badge badge-muted">${esc(ex.level || 'Pemula')}</span>
+                  </div>
+                  <div class="ex-card-sub">Pendukung: ${esc(ex.secondary || '-')}</div>
+                </div>
+              </div>
+            `).join('')
+          : `<div class="empty-state">Tidak ada gerakan yang cocok.</div>`;
+
+        container.innerHTML = `
+          <div class="section-header">
+            <div class="section-title">Pustaka Gerakan (${state.exercises.length})</div>
+            <button class="btn btn-primary btn-sm" data-action="open-new-exercise">+ Gerakan Kustom</button>
+          </div>
+          <div class="form-group"><input type="search" class="input" id="search-exercise-input" placeholder="Cari gerakan atau otot pendukung..." value="${esc(state.searchQuery)}"></div>
+          <div class="chip-scroll">${chips}</div>
+          <div class="grid-cards">${cards}</div>
+        `;
+      }
+
+      function openExerciseGuideModal(exId) {
+        const ex = getExerciseById(exId);
+        if (!ex) return;
+        const vKey = ex.visualKey || ex.id;
+        let animMode = false, animPaused = false, animPhase = 'start';
+        const stepsHtml = (ex.steps || []).map(s => `<li>${esc(s)}</li>`).join('');
+
+        openModal(ex.name, `
+          <div class="illust-toolbar">
+            <div class="illust-legend">
+              <span><span class="legend-dot" style="background:var(--muscle-primary);"></span>Otot Utama</span>
+              <span><span class="legend-dot" style="background:var(--muscle-secondary);"></span>Otot Pendukung</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-toggle-anim">▶ Mode Animasi</button>
+          </div>
+          <div id="illust-viewport"></div>
+          <div class="guide-box"><strong>Otot Utama:</strong> ${esc(ex.muscle)} &nbsp;|&nbsp; <strong>Pendukung:</strong> ${esc(ex.secondary || '-')}</div>
+          <div style="font-size:13.5px; font-weight:800; margin-top:8px;">Langkah Teknik:</div>
+          <ol class="guide-list">${stepsHtml || '<li>Lakukan gerakan perlahan dan terkontrol.</li>'}</ol>
+          ${ex.breathing ? `<div class="guide-box"><strong>Tips Napas:</strong> ${esc(ex.breathing)}</div>` : ''}
+          ${ex.avoid ? `<div class="guide-box guide-box-warn"><strong>Kesalahan Umum (Hindari):</strong> ${esc(ex.avoid)}</div>` : ''}
+          <button class="btn btn-primary btn-block" data-action="close-modal" style="margin-top:8px;">Mengerti</button>
+        `, `<div style="display:flex; gap:6px; margin-top:4px;"><span class="badge">${esc(ex.muscle)}</span><span class="badge badge-muted">${esc(ex.level || 'Pemula')}</span></div>`);
+
+        function drawViewport() {
+          const vp = document.getElementById('illust-viewport');
+          if (!vp) return;
+          clearInterval(state.animInterval);
+          if (!animMode) {
+            vp.innerHTML = `
+              <div class="illust-grid">
+                <div class="illust-panel"><div class="illust-panel-label">1. Posisi Awal</div>${renderExerciseSVG(vKey, 'start')}</div>
+                <div class="illust-panel"><div class="illust-panel-label">2. Posisi Akhir</div>${renderExerciseSVG(vKey, 'end')}</div>
+              </div>
+            `;
+          } else {
+            const renderFrame = () => {
+              vp.innerHTML = `
+                <div class="illust-anim-box">
+                  <div class="illust-anim-head">
+                    <span>${animPhase === 'start' ? 'Fase 1: Posisi Awal' : 'Fase 2: Posisi Akhir'}</span>
+                    <button class="btn btn-secondary btn-sm" id="btn-pause-anim" style="min-height:32px; padding:4px 10px; font-size:12px;">${animPaused ? '▶ Putar' : '⏸ Jeda'}</button>
+                  </div>
+                  <div class="illust-anim-stage">${renderExerciseSVG(vKey, animPhase)}</div>
+                </div>
+              `;
+              const pBtn = document.getElementById('btn-pause-anim');
+              if (pBtn) pBtn.addEventListener('click', () => { animPaused = !animPaused; renderFrame(); });
+            };
+            renderFrame();
+            state.animInterval = setInterval(() => {
+              if (!animPaused) { animPhase = animPhase === 'start' ? 'end' : 'start'; renderFrame(); }
+            }, 1300);
+          }
+        }
+
+        drawViewport();
+        document.getElementById('btn-toggle-anim').addEventListener('click', (e) => {
+          animMode = !animMode; animPaused = false; animPhase = 'start';
+          e.currentTarget.textContent = animMode ? '2 Panel (Awal & Akhir)' : '▶ Mode Animasi';
+          drawViewport();
+        });
+      }
+
+      function openNewExerciseModal() {
+        openModal('Tambah Gerakan Kustom', `
+          <div class="form-group"><label class="form-label">Nama Gerakan</label><input type="text" class="input" id="new-ex-name" placeholder="Contoh: Dumbbell Arnold Press"></div>
+          <div class="form-group"><label class="form-label">Otot Utama</label>
+            <select class="select" id="new-ex-muscle"><option value="Dada">Dada</option><option value="Punggung">Punggung</option><option value="Bahu">Bahu</option><option value="Lengan">Lengan</option><option value="Kaki">Kaki</option><option value="Core">Core</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Template Pose Anatomis</label>
+            <select class="select" id="new-ex-template">
+              <option value="Dada">Dada (Bench Press)</option><option value="Punggung">Punggung (Bent-Over Row)</option><option value="Bahu">Bahu (Overhead Press)</option>
+              <option value="Lengan">Lengan (Bicep Curl)</option><option value="Kaki">Kaki (Goblet Squat)</option><option value="Core">Core (Russian Twist)</option>
+            </select>
+          </div>
+          <div class="illust-grid" id="new-ex-preview">
+            <div class="illust-panel"><div class="illust-panel-label">Pratinjau Awal</div>${renderExerciseSVG('Dada', 'start')}</div>
+            <div class="illust-panel"><div class="illust-panel-label">Pratinjau Akhir</div>${renderExerciseSVG('Dada', 'end')}</div>
+          </div>
+          <div class="form-group"><label class="form-label">Catatan Teknik</label><textarea class="textarea" id="new-ex-steps" rows="2" placeholder="Langkah singkat..."></textarea></div>
+          <button class="btn btn-primary btn-block" id="btn-save-new-ex">Simpan Gerakan</button>
+        `);
+
+        const tpl = document.getElementById('new-ex-template');
+        tpl.addEventListener('change', () => {
+          document.getElementById('new-ex-preview').innerHTML = `
+            <div class="illust-panel"><div class="illust-panel-label">Pratinjau Awal</div>${renderExerciseSVG(tpl.value, 'start')}</div>
+            <div class="illust-panel"><div class="illust-panel-label">Pratinjau Akhir</div>${renderExerciseSVG(tpl.value, 'end')}</div>
+          `;
+        });
+
+        document.getElementById('btn-save-new-ex').addEventListener('click', () => {
+          const name = document.getElementById('new-ex-name').value.trim();
+          const muscle = document.getElementById('new-ex-muscle').value;
+          const note = document.getElementById('new-ex-steps').value.trim();
+          if (!name) return showToast('Nama gerakan wajib diisi.');
+          state.exercises.push({
+            id: 'ex-' + Date.now(), visualKey: tpl.value, name, muscle, secondary: '-', level: 'Kustom',
+            steps: note ? [note] : ['Lakukan gerakan perlahan dan terkontrol.'],
+            breathing: 'Buang napas saat mengangkat/mendorong beban.', avoid: 'Jaga postur punggung tetap netral.'
+          });
+          saveState();
+          closeModal();
+          renderGerakanTab();
+          showToast('Gerakan kustom ditambahkan!');
+        });
+      }
+
+      /* ======================================================================
+         10. TAB 3: PROGRES (4 KARTU, GRAFIK SVG, DATA CONTOH, RIWAYAT)
+         ====================================================================== */
+      function renderProgresTab() {
+        const container = document.getElementById('tab-progres');
+        if (!container) return;
+        const totalSessions = state.history.length;
+        const totalVolume = state.history.reduce((s, h) => s + calcSessionVolume(h), 0);
+        let maxW = 0;
+        state.history.forEach(s => (s.exercises || []).forEach(e => (e.sets || []).forEach(st => { if (Number(st.weight) > maxW) maxW = Number(st.weight); })));
+        const weekAgo = Date.now() - 7 * 86400000;
+        const thisWeek = state.history.filter(s => new Date(s.date).getTime() >= weekAgo).length;
+
+        const exOptions = state.exercises.map(ex => `<option value="${esc(ex.id)}" ${state.chartExerciseId === ex.id ? 'selected' : ''}>${esc(ex.name)}</option>`).join('');
+        const historyHtml = state.history.length > 0
+          ? state.history.map(sess => {
+              const isOpen = state.expandedHistoryId === sess.id;
+              const vol = calcSessionVolume(sess);
+              const detail = isOpen ? `<div class="history-detail">${(sess.exercises || []).map(ex => `<div style="margin-bottom:6px;"><strong>${esc(ex.name)}:</strong> <span style="color:var(--text-secondary);">${esc((ex.sets || []).map(s => `${s.weight}kg×${s.reps}`).join(', '))}</span></div>`).join('')}<button class="btn btn-danger-soft btn-sm" style="margin-top:6px;" data-action="delete-history" data-id="${esc(sess.id)}">Hapus Riwayat</button></div>` : '';
+              return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer;" data-action="toggle-history" data-id="${esc(sess.id)}"><div><div style="font-weight:800; font-size:14.5px;">${esc(sess.programName)}</div><div style="font-size:12px; color:var(--text-secondary);">${formatDate(sess.date)} • ${formatDuration(sess.durationSec || 0)} • ${vol.toLocaleString('id-ID')} kg</div></div><span class="badge badge-muted">${isOpen ? 'Tutup' : 'Detail'}</span></div>${detail}</div>`;
+            }).join('')
+          : `<div class="card empty-state">Belum ada riwayat latihan. Tekan <strong>Isi Data Contoh</strong> untuk melihat grafik.</div>`;
+
+        container.innerHTML = `
+          <div class="section-header"><div class="section-title">Ringkasan Progres</div><button class="btn btn-secondary btn-sm" data-action="seed-sample">Isi Data Contoh</button></div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-value">${totalSessions}</div><div class="stat-label">Total Sesi</div></div>
+            <div class="stat-card"><div class="stat-value">${totalVolume.toLocaleString('id-ID')}</div><div class="stat-label">Total Volume (kg)</div></div>
+            <div class="stat-card"><div class="stat-value">${thisWeek}x</div><div class="stat-label">Sesi Minggu Ini</div></div>
+            <div class="stat-card"><div class="stat-value">${maxW} kg</div><div class="stat-label">Beban Tertinggi</div></div>
+          </div>
+          <div class="card">
+            <div style="font-weight:800; margin-bottom:8px;">Grafik Perkembangan</div>
+            <select class="select" id="chart-ex-select">${exOptions}</select>
+            <div class="metric-toggle">
+              <button class="${state.chartMetric === 'maxWeight' ? 'active' : ''}" data-action="chart-metric" data-metric="maxWeight">Beban Maks (kg)</button>
+              <button class="${state.chartMetric === 'volume' ? 'active' : ''}" data-action="chart-metric" data-metric="volume">Total Volume (kg)</button>
+            </div>
+            ${buildProgressChartSVG(state.chartExerciseId, state.chartMetric)}
+          </div>
+          <div class="section-header"><div class="section-title">Riwayat Sesi (${totalSessions})</div></div>
+          ${historyHtml}
+        `;
+      }
+
+      function buildProgressChartSVG(exId, metric) {
+        const pts = [];
+        [...state.history].reverse().forEach(sess => {
+          const found = (sess.exercises || []).find(e => e.exerciseId === exId);
+          if (!found || !found.sets || found.sets.length === 0) return;
+          const val = metric === 'maxWeight'
+            ? Math.max(...found.sets.map(s => Number(s.weight) || 0))
+            : found.sets.reduce((a, s) => a + (Number(s.weight) || 0) * (Number(s.reps) || 0), 0);
+          if (val > 0) pts.push({ label: formatDate(sess.date).slice(0, 6), val: Math.round(val) });
+        });
+        if (pts.length === 0) return `<div class="empty-state" style="padding:18px 8px;">Belum ada data untuk gerakan ini.</div>`;
+
+        const W = 400, H = 190, pL = 40, pR = 20, pT = 24, pB = 30;
+        const maxV = Math.max(...pts.map(p => p.val), 10), minV = Math.min(...pts.map(p => p.val), 0), rng = Math.max(maxV - minV, 5);
+        const coords = pts.map((p, i) => ({
+          ...p,
+          x: pts.length === 1 ? W / 2 : pL + (i / (pts.length - 1)) * (W - pL - pR),
+          y: H - pB - ((p.val - minV) / rng) * (H - pT - pB)
+        }));
+        const d = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+        return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+          <line x1="${pL}" y1="${pT}" x2="${W-pR}" y2="${pT}" stroke="var(--border-color)" stroke-dasharray="3,3"/>
+          <line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="var(--border-color)"/>
+          <text x="${pL-6}" y="${pT+4}" text-anchor="end" font-size="9.5" fill="var(--text-muted)">${maxV}</text>
+          <text x="${pL-6}" y="${H-pB+4}" text-anchor="end" font-size="9.5" fill="var(--text-muted)">${minV}</text>
+          <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--bg-surface)" stroke-width="2"/><text x="${c.x.toFixed(1)}" y="${(c.y-9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">${c.val}</text><text x="${c.x.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="var(--text-secondary)">${esc(c.label)}</text>`).join('')}
+        </svg>`;
+      }
+
+      function seedSampleData() {
+        const now = Date.now(), day = 86400000;
+        const samples = [
+          { id: 'smp-3', programName: 'Full Body Dumbbell', date: new Date(now - 2 * day).toISOString(), durationSec: 2400, exercises: [{ exerciseId: 'goblet-squat', name: 'Goblet Squat', sets: [{ weight: 16, reps: 12, done: true }, { weight: 16, reps: 12, done: true }, { weight: 16, reps: 12, done: true }] }, { exerciseId: 'bench-press', name: 'Dumbbell Bench Press', sets: [{ weight: 14, reps: 10, done: true }, { weight: 14, reps: 10, done: true }] }] },
+          { id: 'smp-2', programName: 'Full Body Dumbbell', date: new Date(now - 7 * day).toISOString(), durationSec: 2250, exercises: [{ exerciseId: 'goblet-squat', name: 'Goblet Squat', sets: [{ weight: 14, reps: 12, done: true }, { weight: 14, reps: 12, done: true }, { weight: 14, reps: 12, done: true }] }, { exerciseId: 'bench-press', name: 'Dumbbell Bench Press', sets: [{ weight: 12, reps: 10, done: true }, { weight: 12, reps: 10, done: true }] }] },
+          { id: 'smp-1', programName: 'Full Body Dumbbell', date: new Date(now - 13 * day).toISOString(), durationSec: 2100, exercises: [{ exerciseId: 'goblet-squat', name: 'Goblet Squat', sets: [{ weight: 12, reps: 12, done: true }, { weight: 12, reps: 12, done: true }, { weight: 12, reps: 10, done: true }] }, { exerciseId: 'bench-press', name: 'Dumbbell Bench Press', sets: [{ weight: 10, reps: 12, done: true }, { weight: 10, reps: 10, done: true }] }] }
+        ];
+        state.history = [...samples, ...state.history];
+        state.chartExerciseId = 'goblet-squat';
+        saveState();
+        renderProgresTab();
+        showToast('Data contoh berhasil ditambahkan!');
+      }
+
+      /* ======================================================================
+         11. TAB 4: DATA (MAJALAH FITNESS PDF + PENGATURAN + BACKUP JSON)
+         ====================================================================== */
+      const PDF_DB = 'DumbbellLogPDFs', PDF_STORE = 'pdfs';
+
+      function openPdfDB() {
+        return new Promise((res, rej) => {
+          try {
+            if (!('indexedDB' in window)) return rej(new Error('No IndexedDB'));
+            const req = window.indexedDB.open(PDF_DB, 1);
+            req.onupgradeneeded = e => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(PDF_STORE)) db.createObjectStore(PDF_STORE, { keyPath: 'id' });
+            };
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+          } catch (e) { rej(e); }
+        });
+      }
+
+      async function idbGetAllPdfs() {
+        try {
+          const db = await openPdfDB();
+          return await new Promise((res, rej) => {
+            const req = db.transaction(PDF_STORE, 'readonly').objectStore(PDF_STORE).getAll();
+            req.onsuccess = () => res(req.result || []);
+            req.onerror = () => rej(req.error);
+          });
+        } catch (e) { return []; }
+      }
+
+      async function idbSavePdf(rec) {
+        const db = await openPdfDB();
+        return new Promise((res, rej) => {
+          const tx = db.transaction(PDF_STORE, 'readwrite');
+          tx.objectStore(PDF_STORE).put(rec);
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+      }
+
+      async function idbDeletePdf(id) {
+        const db = await openPdfDB();
+        return new Promise((res, rej) => {
+          const tx = db.transaction(PDF_STORE, 'readwrite');
+          tx.objectStore(PDF_STORE).delete(id);
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+      }
+
+      async function loadFolderMagazines(feedback = false) {
+        try {
+          const r = await fetch('./majalah/daftar.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const list = await r.json();
+          state.folderMagazines = Array.isArray(list)
+            ? list.filter(i => i && i.file).map((i, idx) => ({
+                id: 'folder-' + idx + '-' + i.file, source: 'folder',
+                judul: i.judul || i.file.replace(/\.pdf$/i, ''), file: i.file,
+                kategori: i.kategori || 'Umum', deskripsi: i.deskripsi || '',
+                url: './majalah/' + encodeURIComponent(i.file)
+              }))
+            : [];
+          if (feedback) showToast(`Folder dimuat: ${state.folderMagazines.length} majalah.`);
+        } catch (e) {
+          state.folderMagazines = [];
+          if (feedback) showToast('Folder ./majalah/daftar.json belum ditemukan.');
+        }
+        if (state.activeTab === 'data') renderDataTab();
+      }
+
+      async function loadLocalMagazines() {
+        const rows = await idbGetAllPdfs();
+        state.localMagazines = rows.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)).map(i => ({ ...i, source: 'hp' }));
+        if (state.activeTab === 'data') renderDataTab();
+      }
+
+      function copyTextSafe(txt) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          showToast('daftar.json berhasil disalin!');
+        } catch (e) { showToast('Gagal menyalin.'); }
+      }
+
+      function openFolderGuideModal() {
+        const sample = JSON.stringify([
+          { judul: "Panduan Dumbbell Pemula", file: "panduan-dumbbell.pdf", kategori: "Program", deskripsi: "Pola latihan 3 hari seminggu." },
+          { judul: "Nutrisi & Protein Harian", file: "nutrisi-protein.pdf", kategori: "Nutrisi", deskripsi: "Kebutuhan kalori & protein." }
+        ], null, 2);
+
+        openModal('Panduan Folder Khusus PDF', `
+          <p style="font-size:13.5px; color:var(--text-secondary);">Letakkan file PDF di folder <strong><code>majalah/</code></strong> sejajar dengan <code>index.html</code>:</p>
+          <div class="code-block">dumbbelllog/\n├── index.html\n├── manifest.json\n├── sw.js\n└── majalah/\n    ├── daftar.json\n    └── panduan-dumbbell.pdf</div>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin-top:8px;">Contoh isi <strong><code>majalah/daftar.json</code></strong>:</p>
+          <div class="code-block">${esc(sample)}</div>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-secondary btn-block" id="btn-copy-daftar">Salin daftar.json</button>
+            <button class="btn btn-primary btn-block" data-action="close-modal">Tutup</button>
+          </div>
+        `);
+        document.getElementById('btn-copy-daftar').addEventListener('click', () => copyTextSafe(sample));
+      }
+
+      function openPdfImportModal(file, existing = null) {
+        const isEdit = Boolean(existing);
+        const defT = isEdit ? existing.judul : (file ? file.name.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ') : '');
+        const defC = isEdit ? (existing.kategori || 'Program') : 'Program';
+        const defD = isEdit ? (existing.deskripsi || '') : '';
+
+        openModal(isEdit ? 'Edit Info Majalah' : 'Simpan PDF ke HP (Offline)', `
+          ${!isEdit && file ? `<div class="guide-box"><strong>File:</strong> ${esc(file.name)} (${formatBytes(file.size)})</div>` : ''}
+          <div class="form-group"><label class="form-label">Judul Majalah</label><input type="text" class="input" id="pdf-title-input" value="${esc(defT)}"></div>
+          <div class="form-group"><label class="form-label">Kategori</label><select class="select" id="pdf-cat-input">${['Program', 'Nutrisi', 'Teknik', 'Pemulihan', 'Umum'].map(c => `<option value="${c}" ${defC === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+          <div class="form-group"><label class="form-label">Deskripsi (Opsional)</label><input type="text" class="input" id="pdf-desc-input" value="${esc(defD)}"></div>
+          <button class="btn btn-primary btn-block" id="btn-save-pdf-meta">${isEdit ? 'Simpan Perubahan' : 'Simpan ke HP'}</button>
+        `);
+
+        document.getElementById('btn-save-pdf-meta').addEventListener('click', async () => {
+          const judul = document.getElementById('pdf-title-input').value.trim();
+          const kategori = document.getElementById('pdf-cat-input').value;
+          const deskripsi = document.getElementById('pdf-desc-input').value.trim();
+          if (!judul) return showToast('Judul wajib diisi.');
+          try {
+            if (isEdit) {
+              const up = { ...existing, judul, kategori, deskripsi };
+              delete up.source;
+              await idbSavePdf(up);
+              showToast('Info majalah diperbarui.');
+            } else {
+              await idbSavePdf({ id: 'pdf-' + Date.now(), judul, kategori, deskripsi, fileName: file.name, size: file.size, blob: file, addedAt: Date.now() });
+              showToast('PDF tersimpan offline di HP!');
+            }
+            closeModal();
+            await loadLocalMagazines();
+          } catch (e) { showToast('Gagal menyimpan PDF.'); }
+        });
+      }
+
+      function openPdfReaderModal(mag) {
+        if (state.activePdfBlobUrl) { URL.revokeObjectURL(state.activePdfBlobUrl); state.activePdfBlobUrl = null; }
+        let pdfUrl = mag.source === 'hp' && mag.blob ? (state.activePdfBlobUrl = URL.createObjectURL(mag.blob)) : mag.url;
+        const dlName = mag.file || mag.fileName || (mag.judul + '.pdf');
+        const savedPage = state.pdfBookmarks[mag.id] || '';
+        const src = savedPage ? `${pdfUrl}#page=${savedPage}&toolbar=1` : `${pdfUrl}#toolbar=1`;
+
+        openModal(mag.judul, `
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <a class="btn btn-primary btn-sm" style="flex:1;" href="${pdfUrl}" target="_blank" rel="noopener">Buka di Viewer HP</a>
+            <a class="btn btn-secondary btn-sm" href="${pdfUrl}" download="${esc(dlName)}">Unduh</a>
+          </div>
+          <div class="bookmark-bar">
+            <span style="font-size:12.5px; font-weight:700; color:var(--text-secondary);">Bookmark Hal. Terakhir:</span>
+            <input type="number" inputmode="numeric" min="1" class="input" id="pdf-bm-input" value="${esc(savedPage)}" placeholder="Mis. 12" style="width:90px; text-align:center;">
+            <button class="btn btn-secondary btn-sm" id="btn-save-bm" style="margin-left:auto;">Simpan</button>
+          </div>
+          <div class="pdf-frame-wrap"><iframe class="pdf-frame" src="${src}" title="${esc(mag.judul)}"></iframe></div>
+          <p style="font-size:12px; color:var(--text-secondary);"><strong>Tips Android:</strong> Jika pratinjau kosong di Chrome HP, ketuk <strong>Buka di Viewer HP</strong>.</p>
+        `, `<div style="display:flex; gap:6px; margin-top:4px;"><span class="badge ${mag.source === 'folder' ? 'badge-folder' : ''}">${mag.source === 'folder' ? 'Folder' : 'HP'}</span><span class="badge badge-muted">${esc(mag.kategori || 'Umum')}</span></div>`);
+
+        document.getElementById('btn-save-bm').addEventListener('click', () => {
+          const v = document.getElementById('pdf-bm-input').value.trim();
+          if (v && Number(v) > 0) { state.pdfBookmarks[mag.id] = Number(v); showToast(`Bookmark halaman ${v} disimpan.`); }
+          else { delete state.pdfBookmarks[mag.id]; showToast('Bookmark dihapus.'); }
+          saveState();
+          if (state.activeTab === 'data') renderDataTab();
+        });
+      }
+
+      function renderDataTab() {
+        const container = document.getElementById('tab-data');
+        if (!container) return;
+        const allMags = [...state.folderMagazines, ...state.localMagazines];
+        const totalBytes = state.localMagazines.reduce((s, m) => s + (Number(m.size) || 0), 0);
+        const cats = ['Semua', 'Program', 'Nutrisi', 'Teknik', 'Pemulihan', 'Umum'];
+        const q = state.magSearch.toLowerCase();
+
+        const filtered = allMags.filter(m =>
+          (state.magCategory === 'Semua' || (m.kategori || 'Umum') === state.magCategory) &&
+          (!q || (m.judul || '').toLowerCase().includes(q) || (m.deskripsi || '').toLowerCase().includes(q))
+        );
+
+        const magCards = filtered.length > 0
+          ? `<div class="grid-cards">${filtered.map(m => {
+              const bm = state.pdfBookmarks[m.id];
+              return `<div class="mag-card">
+                <div class="mag-cover">PDF</div>
+                <div style="flex:1; min-width:0;">
+                  <div class="mag-title">${esc(m.judul)}</div>
+                  <div class="mag-badges"><span class="badge ${m.source === 'folder' ? 'badge-folder' : ''}">${m.source === 'folder' ? 'Folder' : 'HP'}</span><span class="badge badge-muted">${esc(m.kategori || 'Umum')}</span>${bm ? `<span class="badge">Hal. ${bm}</span>` : ''}</div>
+                  <div class="mag-meta">${m.source === 'hp' ? formatBytes(m.size) : esc(m.file)}</div>
+                  ${m.deskripsi ? `<div class="mag-meta" style="margin-top:2px;">${esc(m.deskripsi)}</div>` : ''}
+                  <div class="mag-actions">
+                    <button class="btn btn-primary btn-sm" data-action="read-mag" data-id="${esc(m.id)}">Baca</button>
+                    ${m.source === 'hp' ? `<button class="btn btn-secondary btn-sm" data-action="edit-mag" data-id="${esc(m.id)}">Edit</button><button class="btn btn-danger-soft btn-sm" data-action="del-mag" data-id="${esc(m.id)}">Hapus</button>` : ''}
+                  </div>
+                </div>
+              </div>`;
+            }).join('')}</div>`
+          : `<div class="empty-state" style="padding:14px 8px;">Belum ada majalah PDF${state.magSearch || state.magCategory !== 'Semua' ? ' yang cocok' : ''}.</div>`;
+
+        container.innerHTML = `
+          <div class="section-header"><div class="section-title">Majalah Fitness (PDF)</div></div>
+          <div class="card">
+            <div class="mag-header-actions">
+              <button class="btn btn-primary btn-sm" style="flex:1;" data-action="add-pdf">+ Tambah PDF</button>
+              <button class="btn btn-secondary btn-sm" data-action="reload-folder">Muat Ulang Folder</button>
+              <button class="btn btn-secondary btn-sm" data-action="folder-guide">Panduan Folder</button>
+            </div>
+            <div class="mag-stats-bar">
+              <span><strong>${allMags.length}</strong> Majalah (${state.folderMagazines.length} Folder, ${state.localMagazines.length} HP)</span>
+              <span>IndexedDB: <strong>${formatBytes(totalBytes)}</strong></span>
+            </div>
+            <div class="form-group" style="margin-bottom:8px;"><input type="search" class="input" id="search-mag-input" placeholder="Cari judul majalah..." value="${esc(state.magSearch)}"></div>
+            <div class="chip-scroll">${cats.map(c => `<button class="filter-chip ${state.magCategory === c ? 'active' : ''}" data-action="filter-mag" data-cat="${c}">${c}</button>`).join('')}</div>
+            ${magCards}
+          </div>
+
+          <div class="section-header"><div class="section-title">Pengaturan</div></div>
+          <div class="card">
+            <div class="setting-row">
+              <div><div style="font-weight:700;">Mode Gelap</div><div style="font-size:12px; color:var(--text-secondary);">Tampilan Slate gelap hemat baterai</div></div>
+              <label class="switch"><input type="checkbox" id="setting-dark-mode" ${state.theme === 'dark' ? 'checked' : ''}><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div style="font-weight:700;">Timer Istirahat Default</div><div style="font-size:12px; color:var(--text-secondary);">Aktif otomatis saat set dicentang</div></div>
+              <select class="select" id="setting-rest" style="width:128px;">${[30, 45, 60, 90, 120].map(s => `<option value="${s}" ${Number(state.settings.defaultRest) === s ? 'selected' : ''}>${s} detik</option>`).join('')}</select>
+            </div>
+            <div class="setting-row">
+              <div><div style="font-weight:700;">Suara Beep Timer</div><div style="font-size:12px; color:var(--text-secondary);">Bunyi lembut saat istirahat selesai</div></div>
+              <label class="switch"><input type="checkbox" id="setting-sound" ${state.settings.soundEnabled ? 'checked' : ''}><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <div class="section-header"><div class="section-title">Cadangan Data (.JSON)</div></div>
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-primary" style="flex:1;" data-action="export-json">Ekspor JSON</button>
+              <button class="btn btn-secondary" style="flex:1;" data-action="import-json">Impor JSON</button>
+            </div>
+          </div>
+
+          <div class="section-header"><div class="section-title">Zona Bahaya</div></div>
+          <div class="card"><button class="btn btn-danger-soft btn-block" data-action="reset-all">Reset Data</button></div>
+        `;
+      }
+
+      function exportBackupJSON() {
+        const blob = new Blob([JSON.stringify({ app: 'DumbbellLog', version: 3, exportedAt: new Date().toISOString(), settings: state.settings, exercises: state.exercises, programs: state.programs, history: state.history }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `dumbbelllog-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        showToast('Cadangan .json berhasil diunduh!');
+      }
+
+      /* ======================================================================
+         12. EVENT DELEGATION (100% RESPONSIF)
+         ====================================================================== */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const t = document.getElementById('tab-' + tabName);
+        if (t) t.classList.add('active');
+        document.querySelectorAll('[data-action="switch-tab"]').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+        if (tabName === 'latihan') renderLatihanTab();
+        if (tabName === 'gerakan') renderGerakanTab();
+        if (tabName === 'progres') renderProgresTab();
+        if (tabName === 'data') renderDataTab();
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target.id === 'modal-overlay') { closeModal(); return; }
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const a = el.dataset.action;
+
+        if (a === 'switch-tab') switchTab(el.dataset.tab);
+        else if (a === 'toggle-theme') { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); if (state.activeTab === 'data') renderDataTab(); }
+        else if (a === 'toggle-rest-bar') { const bar = document.getElementById('rest-timer-bar'); if (bar.classList.contains('visible')) stopRestTimer(); else startRestTimer(state.settings.defaultRest); }
+        else if (a === 'rest-adjust') { state.restRemaining = Math.max(5, state.restRemaining + Number(el.dataset.delta || 0)); updateRestDisplay(); }
+        else if (a === 'rest-reset') startRestTimer(state.settings.defaultRest);
+        else if (a === 'rest-skip') stopRestTimer();
+        else if (a === 'close-modal') closeModal();
+        else if (a === 'start-program') startProgram(el.dataset.id);
+        else if (a === 'open-new-program') openNewProgramModal();
+        else if (a === 'delete-program') {
+          const id = el.dataset.id;
+          openConfirmModal('Hapus Program?', 'Program kustom ini akan dihapus permanen.', 'Hapus', () => {
+            state.programs = state.programs.filter(p => p.id !== id);
+            saveState(); renderLatihanTab(); showToast('Program dihapus.');
+          });
+        } else if (a === 'add-set') {
+          const ex = state.activeSession && state.activeSession.exercises[Number(el.dataset.ex)];
+          if (!ex) return;
+          const prev = ex.sets[ex.sets.length - 1] || { weight: '', reps: 10 };
+          ex.sets.push({ weight: prev.weight, reps: prev.reps, done: false });
+          saveState(); renderLatihanTab();
+        } else if (a === 'remove-set') {
+          const ex = state.activeSession && state.activeSession.exercises[Number(el.dataset.ex)];
+          if (!ex || ex.sets.length <= 1) return showToast('Minimal harus ada 1 set.');
+          ex.sets.splice(Number(el.dataset.set), 1);
+          saveState(); renderLatihanTab();
+        } else if (a === 'toggle-set') {
+          const s = state.activeSession && state.activeSession.exercises[Number(el.dataset.ex)] && state.activeSession.exercises[Number(el.dataset.ex)].sets[Number(el.dataset.set)];
+          if (!s) return;
+          s.done = !s.done;
+          saveState(); renderLatihanTab();
+          if (s.done) startRestTimer(state.settings.defaultRest);
+        } else if (a === 'finish-session') {
+          if (!state.activeSession) return;
+          const dur = Math.floor((Date.now() - state.activeSession.startedAt) / 1000);
+          const doneEx = state.activeSession.exercises.map(ex => ({
+            exerciseId: ex.exerciseId, name: ex.name,
+            sets: ex.sets.filter(s => s.done || (Number(s.weight) > 0 && Number(s.reps) > 0))
+          })).filter(ex => ex.sets.length > 0);
+          if (doneEx.length === 0) return showToast('Centang minimal 1 set sebelum menyimpan.');
+          state.history.unshift({ id: state.activeSession.id, programName: state.activeSession.programName, date: new Date().toISOString(), durationSec: dur, exercises: doneEx });
+          state.activeSession = null;
+          clearInterval(state.sessionTimerInterval); stopRestTimer();
+          saveState(); renderLatihanTab(); showToast('Sesi latihan tersimpan!');
+        } else if (a === 'cancel-session') {
+          openConfirmModal('Batalkan Sesi?', 'Catatan latihan pada sesi ini tidak akan disimpan.', 'Batalkan', () => {
+            state.activeSession = null; clearInterval(state.sessionTimerInterval); stopRestTimer();
+            saveState(); renderLatihanTab(); showToast('Sesi dibatalkan.');
+          });
+        } else if (a === 'open-guide') openExerciseGuideModal(el.dataset.id);
+        else if (a === 'filter-muscle') { state.selectedMuscle = el.dataset.muscle; renderGerakanTab(); }
+        else if (a === 'open-new-exercise') openNewExerciseModal();
+        else if (a === 'chart-metric') { state.chartMetric = el.dataset.metric; renderProgresTab(); }
+        else if (a === 'toggle-history') { state.expandedHistoryId = state.expandedHistoryId === el.dataset.id ? null : el.dataset.id; renderProgresTab(); }
+        else if (a === 'delete-history') {
+          const id = el.dataset.id;
+          openConfirmModal('Hapus Riwayat?', 'Sesi ini akan dihapus permanen.', 'Hapus', () => {
+            state.history = state.history.filter(h => h.id !== id);
+            saveState(); renderProgresTab(); showToast('Riwayat dihapus.');
+          });
+        } else if (a === 'seed-sample') seedSampleData();
+        else if (a === 'add-pdf') document.getElementById('file-import-pdf').click();
+        else if (a === 'reload-folder') loadFolderMagazines(true);
+        else if (a === 'folder-guide') openFolderGuideModal();
+        else if (a === 'filter-mag') { state.magCategory = el.dataset.cat; renderDataTab(); }
+        else if (a === 'read-mag') {
+          const mag = [...state.folderMagazines, ...state.localMagazines].find(m => m.id === el.dataset.id);
+          if (mag) openPdfReaderModal(mag);
+        } else if (a === 'edit-mag') {
+          const mag = state.localMagazines.find(m => m.id === el.dataset.id);
+          if (mag) openPdfImportModal(null, mag);
+        } else if (a === 'del-mag') {
+          const mag = state.localMagazines.find(m => m.id === el.dataset.id);
+          if (!mag) return;
+          openConfirmModal('Hapus Majalah PDF?', `"${mag.judul}" akan dihapus dari penyimpanan HP.`, 'Hapus', async () => {
+            await idbDeletePdf(mag.id); delete state.pdfBookmarks[mag.id]; saveState();
+            await loadLocalMagazines(); showToast('Majalah PDF dihapus.');
+          });
+        } else if (a === 'export-json') exportBackupJSON();
+        else if (a === 'import-json') document.getElementById('file-import-json').click();
+        else if (a === 'reset-all') {
+          openConfirmModal('Reset Semua Data?', 'Seluruh riwayat latihan, program kustom, dan gerakan tambahan akan dihapus permanen.', 'Ya, Reset Semua', () => {
+            Storage.remove(STATE_KEY); stopRestTimer(); clearInterval(state.sessionTimerInterval);
+            initState(); switchTab(state.activeTab); showToast('Semua data berhasil direset.');
+          });
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const t = e.target;
+        if (t.dataset.action === 'edit-set' && state.activeSession) {
+          const s = state.activeSession.exercises[Number(t.dataset.ex)] && state.activeSession.exercises[Number(t.dataset.ex)].sets[Number(t.dataset.set)];
+          if (s) { s[t.dataset.field] = t.value; saveState(); }
+        } else if (t.id === 'search-exercise-input') {
+          state.searchQuery = t.value; renderGerakanTab();
+          const el = document.getElementById('search-exercise-input');
+          if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+        } else if (t.id === 'search-mag-input') {
+          state.magSearch = t.value; renderDataTab();
+          const el = document.getElementById('search-mag-input');
+          if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.id === 'chart-ex-select') { state.chartExerciseId = t.value; renderProgresTab(); }
+        else if (t.id === 'setting-dark-mode') applyTheme(t.checked ? 'dark' : 'light');
+        else if (t.id === 'setting-rest') { state.settings.defaultRest = Number(t.value); saveState(); showToast(`Timer default: ${state.settings.defaultRest} detik.`); }
+        else if (t.id === 'setting-sound') { state.settings.soundEnabled = t.checked; saveState(); if (state.settings.soundEnabled) playGentleBeep(); }
+        else if (t.id === 'file-import-json') {
+          const file = t.files[0]; t.value = ''; if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const d = JSON.parse(reader.result);
+              if (!d || d.app !== 'DumbbellLog') return showToast('Format file cadangan tidak valid.');
+              if (Array.isArray(d.exercises) && d.exercises.length) state.exercises = d.exercises;
+              if (Array.isArray(d.programs) && d.programs.length) state.programs = d.programs;
+              if (Array.isArray(d.history)) state.history = d.history;
+              if (d.settings) state.settings = Object.assign({ defaultRest: 60, soundEnabled: true }, d.settings);
+              saveState(); switchTab(state.activeTab); showToast('Data cadangan dipulihkan!');
+            } catch (err) { showToast('Gagal membaca file JSON.'); }
+          };
+          reader.readAsText(file);
+        } else if (t.id === 'file-import-pdf') {
+          const file = t.files[0]; t.value = ''; if (!file) return;
+          if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) return showToast('Pilih file berformat .pdf.');
+          openPdfImportModal(file, null);
+        }
+      });
+
+      // SYNCHRONOUS INSTANT BOOT (TIDAK TERBLOKIR OLEH FETCH / INDEXEDDB)
+      initState();
+      renderLatihanTab();
+
+      // NON-BLOCKING ASYNC LOAD UNTUK MAJALAH PDF
+      Promise.all([loadFolderMagazines(false), loadLocalMagazines()]).catch(() => {});
+    })();
+  </script>
+
+  <!-- Safe PWA Service Worker Registration -->
+  <script>
+    try {
+      const okProto = window.location.protocol === 'https:' || window.location.protocol === 'http:';
+      if ('serviceWorker' in navigator && okProto) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
